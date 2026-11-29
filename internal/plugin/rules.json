@@ -1,5 +1,5 @@
 {
-  "base": "V1.74.0",
+  "base": "V1.75.0",
   "rules": [
     {
       "file": "bin/analyze.sh",
@@ -2098,8 +2098,8 @@
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | Space Select | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | 空格选择 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, colorReset)"
+      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | Space Select | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | Esc Clear | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, colorReset)",
+      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | 空格选择 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | Esc 清除 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, colorReset)"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2108,13 +2108,13 @@
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, colorReset)"
+      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | Esc Clear | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, colorReset)",
+      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | Esc 清除 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, colorReset)"
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | T Top %d | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, largeFileCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | T 顶部 %d | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, largeFileCount, colorReset)"
+      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | T Top %d | Esc Clear | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, largeFileCount, colorReset)",
+      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | T 顶部 %d | Esc 清除 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, largeFileCount, colorReset)"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2793,6 +2793,21 @@
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "            \"CodeBuddy CN cache\"",
+      "after": "            \"CodeBuddy CN 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "            \"Microsoft Teams legacy cache\"",
+      "after": "            \"Microsoft Teams 旧版缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "            \"mihomo-party cache\"",
+      "after": "            \"mihomo-party 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "            echo -e \"  ${GRAY}${ICON_WARNING}${NC} Autodesk Fusion old versions · skipped (process state unknown)\"",
       "after": "            echo -e \"  ${GRAY}${ICON_WARNING}${NC} Autodesk Fusion 旧版本 · 已跳过（进程状态未知）\""
     },
@@ -2853,6 +2868,11 @@
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "        \"VS Code cache\"",
+      "after": "        \"VS Code 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "        echo -e \"  ${GRAY}${ICON_WARNING}${NC} Autodesk Fusion old versions · ${failed_count} failed\"",
       "after": "        echo -e \"  ${GRAY}${ICON_WARNING}${NC} Autodesk Fusion 旧版本 · ${failed_count} 项失败\""
     },
@@ -2895,106 +2915,6 @@
       "file": "lib/clean/app_caches.sh",
       "before": "        echo -e \"  ${line_color}${ICON_SUCCESS}${NC} Xcode DerivedData · ${removed} ${project_label}, $(colorize_human_size \"${size_human}\")\"",
       "after": "        echo -e \"  ${line_color}${ICON_SUCCESS}${NC} Xcode DerivedData · 已清理 ${removed} ${project_label}，$(colorize_human_size \"${size_human}\")\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/Cache/* \"CodeBuddy CN cache\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/Cache/* \"CodeBuddy CN 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/CachedData/* \"CodeBuddy CN cached data\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/CachedData/* \"CodeBuddy CN 缓存数据\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/CachedExtensionVSIXs/* \"CodeBuddy CN extension cache\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/CachedExtensionVSIXs/* \"CodeBuddy CN 扩展缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/Code\\ Cache/* \"CodeBuddy CN code cache\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/Code\\ Cache/* \"CodeBuddy CN 代码缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/DawnGraphiteCache/* \"CodeBuddy CN Dawn cache\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/DawnGraphiteCache/* \"CodeBuddy CN Dawn 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/DawnWebGPUCache/* \"CodeBuddy CN WebGPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/DawnWebGPUCache/* \"CodeBuddy CN WebGPU 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/GPUCache/* \"CodeBuddy CN GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/GPUCache/* \"CodeBuddy CN GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/logs/* \"CodeBuddy CN logs\"",
-      "after": "        mole_safe_clean_app_cache \"CodeBuddy CN\" ~/Library/Application\\ Support/CodeBuddy\\ CN/logs/* \"CodeBuddy CN 日志\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/Application\\ Cache/* \"Microsoft Teams legacy application cache\"",
-      "after": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/Application\\ Cache/* \"Microsoft Teams 旧版应用缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/Cache/* \"Microsoft Teams legacy cache\"",
-      "after": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/Cache/* \"Microsoft Teams 旧版缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/Code\\ Cache/* \"Microsoft Teams legacy code cache\"",
-      "after": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/Code\\ Cache/* \"Microsoft Teams 旧版代码缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/GPUCache/* \"Microsoft Teams legacy GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/GPUCache/* \"Microsoft Teams 旧版 GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/logs/* \"Microsoft Teams legacy logs\"",
-      "after": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/logs/* \"Microsoft Teams 旧版日志\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/tmp/* \"Microsoft Teams legacy temp files\"",
-      "after": "        mole_safe_clean_app_cache \"Microsoft Teams\" ~/Library/Application\\ Support/Microsoft/Teams/tmp/* \"Microsoft Teams 旧版临时文件\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/Cache/* \"mihomo-party cache\"",
-      "after": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/Cache/* \"mihomo-party 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/Code\\ Cache/* \"mihomo-party code cache\"",
-      "after": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/Code\\ Cache/* \"mihomo-party 代码缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/DawnGraphiteCache/* \"mihomo-party Dawn cache\"",
-      "after": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/DawnGraphiteCache/* \"mihomo-party Dawn 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/DawnWebGPUCache/* \"mihomo-party WebGPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/DawnWebGPUCache/* \"mihomo-party WebGPU 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/GPUCache/* \"mihomo-party GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/GPUCache/* \"mihomo-party GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/logs/* \"mihomo-party logs\"",
-      "after": "        mole_safe_clean_app_cache \"mihomo-party\" ~/Library/Application\\ Support/mihomo-party/logs/* \"mihomo-party 日志\""
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -3173,6 +3093,11 @@
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "    mole_safe_clean_app_cache \"Figma\" \"${cache_targets[@]}\" \"Figma cache\"",
+      "after": "    mole_safe_clean_app_cache \"Figma\" \"${cache_targets[@]}\" \"Figma 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "    mole_safe_clean_app_cache \"Legcord\" ~/Library/Application\\ Support/legcord/Cache/* \"Legcord cache\"",
       "after": "    mole_safe_clean_app_cache \"Legcord\" ~/Library/Application\\ Support/legcord/Cache/* \"Legcord 缓存\""
     },
@@ -3180,31 +3105,6 @@
       "file": "lib/clean/app_caches.sh",
       "before": "    mole_safe_clean_app_cache \"Slack\" ~/Library/Application\\ Support/Slack/Cache/* \"Slack cache\"",
       "after": "    mole_safe_clean_app_cache \"Slack\" ~/Library/Application\\ Support/Slack/Cache/* \"Slack 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/Cache/* \"VS Code cache\"",
-      "after": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/Cache/* \"VS Code 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/CachedData/* \"VS Code data cache\"",
-      "after": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/CachedData/* \"VS Code 数据缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/CachedExtensionVSIXs/* \"VS Code extension cache\"",
-      "after": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/CachedExtensionVSIXs/* \"VS Code 扩展缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/WebStorage/*/CacheStorage/* \"VS Code webview cache\"",
-      "after": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/WebStorage/*/CacheStorage/* \"VS Code WebView 缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/logs/* \"VS Code logs\"",
-      "after": "    mole_safe_clean_app_cache \"Visual Studio Code\" ~/Library/Application\\ Support/Code/logs/* \"VS Code 日志\""
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -3405,11 +3305,6 @@
       "file": "lib/clean/app_caches.sh",
       "before": "    safe_clean ~/Library/Caches/com.feishu.*/* \"Feishu cache\"",
       "after": "    safe_clean ~/Library/Caches/com.feishu.*/* \"飞书缓存\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    safe_clean ~/Library/Caches/com.figma.Desktop/* \"Figma cache\"",
-      "after": "    safe_clean ~/Library/Caches/com.figma.Desktop/* \"Figma 缓存\""
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -4263,18 +4158,33 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "            \"Antigravity cache\"",
+      "after": "            \"Antigravity 缓存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "            \"Claude cache\"",
+      "after": "            \"Claude 缓存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "            \"Codex CLI runtimes\" || guarded_rc=$?",
       "after": "            \"Codex CLI 运行时\" || guarded_rc=$?"
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "            \"Codex Desktop caches\" \\",
-      "after": "            \"Codex Desktop 缓存\" \\"
+      "before": "            \"Codex marketplace staging\" || guarded_rc=$?",
+      "after": "            \"Codex marketplace 暂存\" || guarded_rc=$?"
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "            \"Codex marketplace staging\" || guarded_rc=$?",
-      "after": "            \"Codex marketplace 暂存\" || guarded_rc=$?"
+      "before": "            \"Filo cache\"",
+      "after": "            \"Filo 缓存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "            \"Qoder cache\"",
+      "after": "            \"Qoder 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -4673,6 +4583,16 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        \"Codex Desktop cache\" || return 0",
+      "after": "        \"Codex Desktop 缓存\" || return 0"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        \"Codex Desktop caches\" \\",
+      "after": "        \"Codex Desktop 缓存\" \\"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        \"Codex Desktop stale update staging\"",
       "after": "        \"Codex Desktop 过期更新暂存\""
     },
@@ -4858,126 +4778,6 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/Cache/* \"Antigravity cache\"",
-      "after": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/Cache/* \"Antigravity 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/Code\\ Cache/* \"Antigravity code cache\"",
-      "after": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/Code\\ Cache/* \"Antigravity 代码缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/DawnGraphiteCache/* \"Antigravity Dawn cache\"",
-      "after": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/DawnGraphiteCache/* \"Antigravity Dawn 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/DawnWebGPUCache/* \"Antigravity WebGPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/DawnWebGPUCache/* \"Antigravity WebGPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/GPUCache/* \"Antigravity GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Antigravity\" ~/Library/Application\\ Support/Antigravity/GPUCache/* \"Antigravity GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/Cache/* \"Claude cache\"",
-      "after": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/Cache/* \"Claude 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/Code\\ Cache/* \"Claude code cache\"",
-      "after": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/Code\\ Cache/* \"Claude 代码缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/DawnGraphiteCache/* \"Claude Dawn cache\"",
-      "after": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/DawnGraphiteCache/* \"Claude Dawn 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/DawnWebGPUCache/* \"Claude WebGPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/DawnWebGPUCache/* \"Claude WebGPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/GPUCache/* \"Claude GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/GPUCache/* \"Claude GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/sentry/* \"Claude sentry cache\"",
-      "after": "        mole_safe_clean_app_cache \"Claude\" ~/Library/Application\\ Support/Claude/sentry/* \"Claude sentry 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/Cache/* \"Filo cache\"",
-      "after": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/Cache/* \"Filo 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/Code\\ Cache/* \"Filo code cache\"",
-      "after": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/Code\\ Cache/* \"Filo 代码缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/DawnGraphiteCache/* \"Filo Dawn cache\"",
-      "after": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/DawnGraphiteCache/* \"Filo Dawn 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/DawnWebGPUCache/* \"Filo WebGPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/DawnWebGPUCache/* \"Filo WebGPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/GPUCache/* \"Filo GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Filo\" ~/Library/Application\\ Support/Filo/production/GPUCache/* \"Filo GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/Cache/* \"Qoder cache\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/Cache/* \"Qoder 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/CachedData/* \"Qoder cached data\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/CachedData/* \"Qoder 缓存数据\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/CachedExtensionVSIXs/* \"Qoder extension cache\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/CachedExtensionVSIXs/* \"Qoder 扩展缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/Code\\ Cache/* \"Qoder code cache\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/Code\\ Cache/* \"Qoder 代码缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/DawnGraphiteCache/* \"Qoder Dawn cache\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/DawnGraphiteCache/* \"Qoder Dawn 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/DawnWebGPUCache/* \"Qoder WebGPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/DawnWebGPUCache/* \"Qoder WebGPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/GPUCache/* \"Qoder GPU cache\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/GPUCache/* \"Qoder GPU 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/logs/* \"Qoder logs\"",
-      "after": "        mole_safe_clean_app_cache \"Qoder\" ~/Library/Application\\ Support/Qoder/logs/* \"Qoder 日志\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
       "before": "        safe_clean \"$corepack_home\"/* \"Corepack cache\"",
       "after": "        safe_clean \"$corepack_home\"/* \"Corepack 缓存\""
     },
@@ -5010,6 +4810,11 @@
       "file": "lib/clean/dev.sh",
       "before": "        safe_clean \"$stale_entry\" \"Codex Desktop stale update staging\"",
       "after": "        safe_clean \"$stale_entry\" \"Codex Desktop 过期更新暂存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        safe_clean \"${omz_targets[@]}\" \"Oh My Zsh cache\"",
+      "after": "        safe_clean \"${omz_targets[@]}\" \"Oh My Zsh 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5110,11 +4915,6 @@
       "file": "lib/clean/dev.sh",
       "before": "    safe_clean ~/.android/cache/* \"Android SDK cache\"",
       "after": "    safe_clean ~/.android/cache/* \"Android SDK 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "    safe_clean ~/.aws/cli/cache/* \"AWS CLI cache\"",
-      "after": "    safe_clean ~/.aws/cli/cache/* \"AWS CLI 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5318,8 +5118,8 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "    safe_clean ~/.kube/cache/* \"Kubernetes cache\"",
-      "after": "    safe_clean ~/.kube/cache/* \"Kubernetes 缓存\""
+      "before": "    safe_clean ~/.kube/cache/discovery ~/.kube/cache/http \"Kubernetes cache\"",
+      "after": "    safe_clean ~/.kube/cache/discovery ~/.kube/cache/http \"Kubernetes 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5330,11 +5130,6 @@
       "file": "lib/clean/dev.sh",
       "before": "    safe_clean ~/.node-gyp/* \"node-gyp build cache\"",
       "after": "    safe_clean ~/.node-gyp/* \"node-gyp 构建缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "    safe_clean ~/.oh-my-zsh/cache/* \"Oh My Zsh cache\"",
-      "after": "    safe_clean ~/.oh-my-zsh/cache/* \"Oh My Zsh 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5363,8 +5158,8 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "    safe_clean ~/.sonar/* \"SonarQube cache\"",
-      "after": "    safe_clean ~/.sonar/* \"SonarQube 缓存\""
+      "before": "    safe_clean ~/.sonar/cache/* \"SonarQube cache\"",
+      "after": "    safe_clean ~/.sonar/cache/* \"SonarQube 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5430,11 +5225,6 @@
       "file": "lib/clean/dev.sh",
       "before": "    safe_clean ~/Library/Caches/com.eggerapps.Sequel-Pro/* \"Sequel Pro cache\"",
       "after": "    safe_clean ~/Library/Caches/com.eggerapps.Sequel-Pro/* \"Sequel Pro 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "    safe_clean ~/Library/Caches/com.figma.Desktop/* \"Figma cache\"",
-      "after": "    safe_clean ~/Library/Caches/com.figma.Desktop/* \"Figma 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -6313,6 +6103,11 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "                ~/Library/Caches/Chromium/* \"Chromium cache\" || true",
+      "after": "                ~/Library/Caches/Chromium/* \"Chromium 缓存\" || true"
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "            \"${user_cache_targets[@]}\" \"User app cache\" || user_cache_rc=$?",
       "after": "            \"${user_cache_targets[@]}\" \"用户应用缓存\" || user_cache_rc=$?"
     },
@@ -6325,6 +6120,11 @@
       "file": "lib/clean/user.sh",
       "before": "            \"Google Drive cache\" || true",
       "after": "            \"Google Drive 缓存\" || true"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            _user_safe_clean_process_guarded is_chromium_running \"Chromium\" \"Chromium cache\" \\",
+      "after": "            _user_safe_clean_process_guarded is_chromium_running \"Chromium\" \"Chromium 缓存\" \\"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6470,6 +6270,11 @@
       "file": "lib/clean/user.sh",
       "before": "            local _dia_skip_reason=\"Dia running\"",
       "after": "            local _dia_skip_reason=\"Dia 正在运行\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            mole_report_guard_stop \"Chromium cache\" mole_defer_cleanup_family \"Chromium\"",
+      "after": "            mole_report_guard_stop \"Chromium 缓存\" mole_defer_cleanup_family \"Chromium\""
     },
     {
       "file": "lib/clean/user.sh",
@@ -7310,11 +7115,6 @@
       "file": "lib/clean/user.sh",
       "before": "    safe_clean ~/Library/Application\\ Support/Google/GoogleUpdater/crx_cache/* \"GoogleUpdater CRX cache\"",
       "after": "    safe_clean ~/Library/Application\\ Support/Google/GoogleUpdater/crx_cache/* \"GoogleUpdater CRX 缓存\""
-    },
-    {
-      "file": "lib/clean/user.sh",
-      "before": "    safe_clean ~/Library/Caches/Chromium/* \"Chromium cache\"",
-      "after": "    safe_clean ~/Library/Caches/Chromium/* \"Chromium 缓存\""
     },
     {
       "file": "lib/clean/user.sh",
@@ -8298,8 +8098,8 @@
     },
     {
       "file": "lib/core/history.sh",
-      "before": "        printf 'no file actions'",
-      "after": "        printf '无文件操作'"
+      "before": "        printf -v \"$result_var\" 'no file actions'",
+      "after": "        printf -v \"$result_var\" '无文件操作'"
     },
     {
       "file": "lib/core/history.sh",
@@ -10323,8 +10123,8 @@
     },
     {
       "file": "lib/uninstall/batch.sh",
-      "before": "                    echo -e \"${ICON_ERROR} ${app_name} failed: $reason\"",
-      "after": "                    echo -e \"${ICON_ERROR} ${app_name} 失败：$reason\""
+      "before": "                    echo -e \"${ICON_ERROR} $(_uninstall_display_text \"$app_name\") failed: $reason\"",
+      "after": "                    echo -e \"${ICON_ERROR} $(_uninstall_display_text \"$app_name\") 失败：$reason\""
     },
     {
       "file": "lib/uninstall/batch.sh",
@@ -10350,6 +10150,11 @@
       "file": "lib/uninstall/batch.sh",
       "before": "                    local kept_label=\"Could not remove\"",
       "after": "                    local kept_label=\"无法移除\""
+    },
+    {
+      "file": "lib/uninstall/batch.sh",
+      "before": "                    printf '%s\\n' \"${_phase_prefix}Removing $(_uninstall_display_text \"$app_name\") (${_phase_size})...\" >&2",
+      "after": "                    printf '%s\\n' \"${_phase_prefix}正在删除 $(_uninstall_display_text \"$app_name\")（${_phase_size}）...\" >&2"
     },
     {
       "file": "lib/uninstall/batch.sh",
@@ -10423,13 +10228,13 @@
     },
     {
       "file": "lib/uninstall/batch.sh",
-      "before": "                start_inline_spinner \"${_phase_prefix}Cleaning files for ${app_name}...\"",
-      "after": "                start_inline_spinner \"${_phase_prefix}正在清理 ${app_name} 的文件…\""
+      "before": "                start_inline_spinner \"${_phase_prefix}Cleaning files for $(_uninstall_display_text \"$app_name\")...\"",
+      "after": "                start_inline_spinner \"${_phase_prefix}正在清理 $(_uninstall_display_text \"$app_name\") 的文件…\""
     },
     {
       "file": "lib/uninstall/batch.sh",
-      "before": "                start_inline_spinner \"${_phase_prefix}Cleaning system files for ${app_name}...\"",
-      "after": "                start_inline_spinner \"${_phase_prefix}正在清理 ${app_name} 的系统文件…\""
+      "before": "                start_inline_spinner \"${_phase_prefix}Cleaning system files for $(_uninstall_display_text \"$app_name\")...\"",
+      "after": "                start_inline_spinner \"${_phase_prefix}正在清理 $(_uninstall_display_text \"$app_name\") 的系统文件…\""
     },
     {
       "file": "lib/uninstall/batch.sh",
@@ -10573,8 +10378,8 @@
     },
     {
       "file": "lib/uninstall/batch.sh",
-      "before": "            start_inline_spinner \"${_phase_prefix}Removing ${app_name} (${_phase_size})...\"",
-      "after": "            start_inline_spinner \"${_phase_prefix}正在删除 ${app_name}（${_phase_size}）…\""
+      "before": "            start_inline_spinner \"${_phase_prefix}Removing $(_uninstall_display_text \"$app_name\") (${_phase_size})...\"",
+      "after": "            start_inline_spinner \"${_phase_prefix}正在删除 $(_uninstall_display_text \"$app_name\")（${_phase_size}）…\""
     },
     {
       "file": "lib/uninstall/batch.sh",
