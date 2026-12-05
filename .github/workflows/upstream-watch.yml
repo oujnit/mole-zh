@@ -1,0 +1,68 @@
+name: Upstream Watch
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+
+      - name: Audit catalog against latest official Mole release
+        id: audit
+        run: |
+          python3 tools/check_upstream.py \
+            --json "$RUNNER_TEMP/upstream-report.json" \
+            --markdown "$RUNNER_TEMP/upstream-report.md"
+          python3 - "$RUNNER_TEMP/upstream-report.json" "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          report = json.load(open(sys.argv[1], encoding="utf-8"))
+          with open(sys.argv[2], "a", encoding="utf-8") as out:
+              out.write(f"up_to_date={'true' if report['up_to_date'] else 'false'}\n")
+              out.write(f"target_tag={report['target_tag']}\n")
+              out.write(f"base_tag={report['base_tag']}\n")
+          PY
+
+      - name: Upload audit summary
+        run: cat "$RUNNER_TEMP/upstream-report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create or update tracking issue on upstream drift
+        if: steps.audit.outputs.up_to_date != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ steps.audit.outputs.target_tag }}
+        run: |
+          gh label create "upstream-sync" --color "0E8A16" --description "官方 Mole 版本同步与汉化补全" --force
+          title="chore(i18n): 同步官方 Mole ${TARGET_TAG} 汉化规则"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --label "upstream-sync" --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing" ]]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/upstream-report.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label "upstream-sync" --body-file "$RUNNER_TEMP/upstream-report.md"
+          fi
+
+      - name: Auto-close resolved tracking issues when caught up
+        if: steps.audit.outputs.up_to_date == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ steps.audit.outputs.target_tag }}
+        run: |
+          numbers="$(gh issue list --repo "$GITHUB_REPOSITORY" --label "upstream-sync" --state open --json number --jq '.[].number')"
+          for num in $numbers; do
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "当前词表已与官方 Mole ${TARGET_TAG} 完全同步，未匹配规则为 0，自动关闭追更提醒。"
+          done

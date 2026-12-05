@@ -233,11 +233,15 @@ func apply(home string, s *state, promptSudo bool) error {
 		}
 		retired := make(map[string]fileRecord)
 		for path, rec := range s.Retired {
-			retired[path] = rec
+			if _, statErr := os.Lstat(path); statErr == nil {
+				retired[path] = rec
+			}
 		}
 		for path, rec := range s.Files {
 			if _, active := newRecords[path]; !active {
-				retired[path] = rec
+				if _, statErr := os.Lstat(path); statErr == nil {
+					retired[path] = rec
+				}
 			}
 		}
 		next := state{OfficialMole: s.OfficialMole, Root: current.Root, Version: current.Version, CatalogHash: digest(rulesData),
@@ -252,10 +256,66 @@ func apply(home string, s *state, promptSudo bool) error {
 			}
 			return fmt.Errorf("save plugin state: %w", err)
 		}
+		pruneStorage(home, next)
 		*s = next
 		fmt.Fprintf(os.Stderr, "mole-zh: Mole V%s 已应用 %d 处翻译，%d 条旧规则未匹配\n", current.Version, applied, len(skipped))
 		return nil
 	})
+}
+
+func pruneStorage(home string, s state) {
+	activeBackups := make(map[string]bool, len(s.Files)+len(s.Retired))
+	activeDirs := make(map[string]bool)
+	for _, rec := range s.Files {
+		if rec.Backup != "" {
+			clean := filepath.Clean(rec.Backup)
+			activeBackups[clean] = true
+			activeDirs[filepath.Dir(clean)] = true
+		}
+	}
+	for _, rec := range s.Retired {
+		if rec.Backup != "" {
+			clean := filepath.Clean(rec.Backup)
+			activeBackups[clean] = true
+			activeDirs[filepath.Dir(clean)] = true
+		}
+	}
+
+	backupsRoot := filepath.Join(home, "backups")
+	if entries, err := os.ReadDir(backupsRoot); err == nil {
+		for _, entry := range entries {
+			entryPath := filepath.Join(backupsRoot, entry.Name())
+			if !activeDirs[filepath.Clean(entryPath)] {
+				_ = os.RemoveAll(entryPath)
+				continue
+			}
+			files, readErr := os.ReadDir(entryPath)
+			if readErr != nil {
+				continue
+			}
+			for _, f := range files {
+				filePath := filepath.Join(entryPath, f.Name())
+				if !activeBackups[filepath.Clean(filePath)] {
+					_ = os.RemoveAll(filePath)
+				}
+			}
+		}
+	}
+	if len(activeDirs) == 0 {
+		_ = os.Remove(backupsRoot)
+	}
+
+	if entries, err := os.ReadDir(home); err == nil {
+		for _, entry := range entries {
+			name := entry.Name()
+			if strings.HasPrefix(name, "source-") ||
+				strings.HasPrefix(name, "syntax-") ||
+				strings.HasPrefix(name, "privileged-") ||
+				strings.HasPrefix(name, ".state-") {
+				_ = os.RemoveAll(filepath.Join(home, name))
+			}
+		}
+	}
 }
 
 func writeBatch(home string, targets []string, stage map[string]stagedFile, promptSudo bool,

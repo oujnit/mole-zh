@@ -112,9 +112,12 @@ grep -q '继续运行官方 Mole' "$test_root/conflict.log"
 grep -q '最近一次适配失败' "$test_root/conflict-status.txt"
 
 # Plugin removal restores only files still bearing the plugin's hash.
+mkdir -p "$MOLE_ZH_HOME/source-stale" "$MOLE_ZH_HOME/backups/0.9.0-stale"
 "$MOLE_ZH_HOME/bin/mole-zh" uninstall > /dev/null
 [[ "$(shasum -a 256 "$test_root/script/bin/mole")" == "$original_hash" ]]
 [[ ! -e "$MOLE_ZH_HOME/bin/mo" ]]
+[[ ! -e "$MOLE_ZH_HOME/backups" ]]
+[[ ! -e "$MOLE_ZH_HOME/source-stale" ]]
 
 # Homebrew-style libexec layout and symlinked public command.
 new_source source-brew

@@ -105,6 +105,8 @@ func Main(args []string) int {
 		}
 		_ = os.Remove(statePath(home))
 		_ = os.Remove(filepath.Join(home, "last_error"))
+		pruneStorage(home, state{})
+		_ = os.Remove(filepath.Join(home, "bin"))
 		fmt.Println("汉化插件已卸载；Mole 用户设置保持不变。")
 		return 0
 	case "run":
@@ -137,6 +139,8 @@ func Main(args []string) int {
 				_ = removeShims(home)
 				_ = os.Remove(statePath(home))
 				_ = os.Remove(filepath.Join(home, "last_error"))
+				pruneStorage(home, state{})
+				_ = os.Remove(filepath.Join(home, "bin"))
 			} else if err := apply(home, &s, false); err != nil {
 				noteApply(home, err)
 				fmt.Fprintf(os.Stderr, "mole-zh: 官方命令已结束，汉化恢复失败：%v\n", err)

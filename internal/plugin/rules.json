@@ -353,6 +353,11 @@
     },
     {
       "file": "bin/clean.sh",
+      "before": "            summary_details+=(\"Skipped in this preview · $deferred_families\")",
+      "after": "            summary_details+=(\"本次预览已跳过 · $deferred_families\")"
+    },
+    {
+      "file": "bin/clean.sh",
       "before": "            summary_heading=\"Cleanup cancelled\"",
       "after": "            summary_heading=\"清理已取消\""
     },
@@ -433,6 +438,16 @@
     },
     {
       "file": "bin/clean.sh",
+      "before": "        if [[ -t 1 ]]; then start_section_spinner \"Preparing summary...\"; fi",
+      "after": "        if [[ -t 1 ]]; then start_section_spinner \"正在整理汇总...\"; fi"
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "        if [[ -t 1 ]]; then start_section_spinner \"Scanning ${description}...\"; fi",
+      "after": "        if [[ -t 1 ]]; then start_section_spinner \"正在扫描 ${description}...\"; fi"
+    },
+    {
+      "file": "bin/clean.sh",
       "before": "        local removal_timeout_note=\"item(s) exceeded the ${MOLE_TIMEOUT_DISK_VERIFY_SEC}s removal budget and may be only partly removed\"",
       "after": "        local removal_timeout_note=\"个项目超过了 ${MOLE_TIMEOUT_DISK_VERIFY_SEC} 秒的移除预算，可能仅部分被移除\""
     },
@@ -473,6 +488,11 @@
     },
     {
       "file": "bin/clean.sh",
+      "before": "    [[ \"$refused_reason\" == \"Read-only file system\" ]] || printf ' If this shell runs in a sandbox, run mo clean in your own terminal.' >&2",
+      "after": "    [[ \"$refused_reason\" == \"Read-only file system\" ]] || printf ' 如果当前 Shell 运行在沙盒中，请在系统终端中运行 mo clean。' >&2"
+    },
+    {
+      "file": "bin/clean.sh",
       "before": "    echo -e \"${PURPLE_BOLD}Clean Your Mac${NC}\"",
       "after": "    echo -e \"${PURPLE_BOLD}清理您的 Mac${NC}\""
     },
@@ -480,6 +500,21 @@
       "file": "bin/clean.sh",
       "before": "    printf '%s\\n' 'Run Mole without sudo; it requests administrator access when needed.' >&2",
       "after": "    printf '%s\\n' '请不要使用 sudo 运行 Mole；需要管理员权限时程序会自行请求。' >&2"
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "    printf 'Nothing was removed.' >&2",
+      "after": "    printf '未移除任何文件。' >&2"
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "    printf 'mo clean cannot remove files from this shell: writing to %s was refused (%s).\\n' \"$(mole_tilde_path \"$refused_target\")\" \"$refused_reason\" >&2",
+      "after": "    printf 'mo clean 无法在当前 Shell 中删除文件：写入 %s 被拒绝（%s）。\\n' \"$(mole_tilde_path \"$refused_target\")\" \"$refused_reason\" >&2"
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "    printf -v _MOLE_SAFE_CLEAN_LABEL 'Cleaning %s %d/%d' \"$description\" \"$index\" \"$total\"",
+      "after": "    printf -v _MOLE_SAFE_CLEAN_LABEL '正在清理 %s %d/%d' \"$description\" \"$index\" \"$total\""
     },
     {
       "file": "bin/completion.sh",
@@ -500,6 +535,11 @@
       "file": "bin/completion.sh",
       "before": "                echo -e \"${GREEN}${ICON_SUCCESS}${NC} Removed stale completion entries from $config_file\"",
       "after": "                echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已从 $config_file 移除过期补全条目\""
+    },
+    {
+      "file": "bin/completion.sh",
+      "before": "                echo -e \"${YELLOW}Cancelled${NC}\"",
+      "after": "                echo -e \"${YELLOW}已取消${NC}\""
     },
     {
       "file": "bin/completion.sh",
@@ -570,6 +610,11 @@
       "file": "bin/completion.sh",
       "before": "        echo -e \"${YELLOW}${ICON_DRY_RUN} DRY RUN MODE${NC}, shell config files will not be modified\"",
       "after": "        echo -e \"${YELLOW}${ICON_DRY_RUN} 预览模式${NC}，不会修改 shell 配置文件\""
+    },
+    {
+      "file": "bin/completion.sh",
+      "before": "        echo -e \"${YELLOW}Cancelled${NC}\"",
+      "after": "        echo -e \"${YELLOW}已取消${NC}\""
     },
     {
       "file": "bin/completion.sh",
@@ -908,6 +953,11 @@
     },
     {
       "file": "bin/installer.sh",
+      "before": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} No installer files to clean\"",
+      "after": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} 没有需要清理的安装包\""
+    },
+    {
+      "file": "bin/installer.sh",
       "before": "            local scan_reason=\"incomplete\"",
       "after": "            local scan_reason=\"不完整\""
     },
@@ -935,6 +985,11 @@
       "file": "bin/installer.sh",
       "before": "            summary_details+=(\"Would remove ${GREEN}$total_deleted${NC} installers, free ${GREEN}${freed_mb}MB${NC}\")",
       "after": "            summary_details+=(\"将移除 ${GREEN}$total_deleted${NC} 个安装包，释放 ${GREEN}${freed_mb}MB${NC}\")"
+    },
+    {
+      "file": "bin/installer.sh",
+      "before": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} No installer files to clean\"",
+      "after": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} 没有需要清理的安装包\""
     },
     {
       "file": "bin/installer.sh",
@@ -1118,6 +1173,11 @@
     },
     {
       "file": "bin/optimize.sh",
+      "before": "    echo -e \"${PURPLE_BOLD}Optimize${NC}\"",
+      "after": "    echo -e \"${PURPLE_BOLD}系统优化${NC}\""
+    },
+    {
+      "file": "bin/optimize.sh",
       "before": "    elif ensure_sudo_session \"System optimization requires admin access\"; then",
       "after": "    elif ensure_sudo_session \"系统优化需要管理员权限\"; then"
     },
@@ -1168,6 +1228,11 @@
     },
     {
       "file": "bin/purge.sh",
+      "before": "        echo -e \"${PURPLE_BOLD}Purge Project Artifacts${NC}\"",
+      "after": "        echo -e \"${PURPLE_BOLD}清理项目构建产物${NC}\""
+    },
+    {
+      "file": "bin/purge.sh",
       "before": "        echo -e \"${YELLOW}${ICON_DRY_RUN} DRY RUN MODE${NC}, No project artifacts will be removed\"",
       "after": "        echo -e \"${YELLOW}${ICON_DRY_RUN} 预览模式${NC}，不会删除任何项目构建产物\""
     },
@@ -1175,6 +1240,11 @@
       "file": "bin/purge.sh",
       "before": "        local summary_line=\"Estimated space freed: ${GREEN}${freed_size_human}${NC}\"",
       "after": "        local summary_line=\"预计释放空间：${GREEN}${freed_size_human}${NC}\""
+    },
+    {
+      "file": "bin/purge.sh",
+      "before": "        printf '%s\\n' \"${PURPLE_BOLD}Purge Project Artifacts${NC}\"",
+      "after": "        printf '%s\\n' \"${PURPLE_BOLD}清理项目构建产物${NC}\""
     },
     {
       "file": "bin/purge.sh",
@@ -1278,8 +1348,23 @@
     },
     {
       "file": "bin/slim.sh",
+      "before": "            details+=(\"${GRAY}${ICON_REVIEW} Quit ${them}, then run mo slim again${NC}\")",
+      "after": "            details+=(\"${GRAY}${ICON_REVIEW} 请先退出运行中的应用，再重新运行 mo slim${NC}\")"
+    },
+    {
+      "file": "bin/slim.sh",
       "before": "            printf 'Run mo slim in a terminal to choose apps.\\n'",
       "after": "            printf '请在终端中运行 mo slim 以选择应用。\\n'"
+    },
+    {
+      "file": "bin/slim.sh",
+      "before": "            tag=\" ${YELLOW}[Running]${NC}\"",
+      "after": "            tag=\" ${YELLOW}[运行中]${NC}\""
+    },
+    {
+      "file": "bin/slim.sh",
+      "before": "        [[ -t 1 ]] && start_inline_spinner \"${prefix}Slimming ${name}...\"",
+      "after": "        [[ -t 1 ]] && start_inline_spinner \"${prefix}正在精简 ${name}...\""
     },
     {
       "file": "bin/slim.sh",
@@ -1303,6 +1388,11 @@
     },
     {
       "file": "bin/slim.sh",
+      "before": "    [[ \"$running\" == false ]] || echo -e \"${GRAY}Running apps are skipped, quit them before you confirm.${NC}\"",
+      "after": "    [[ \"$running\" == false ]] || echo -e \"${GRAY}运行中的应用将被跳过，请在确认前先退出它们。${NC}\""
+    },
+    {
+      "file": "bin/slim.sh",
       "before": "    [[ $total_failed -eq 0 ]] || title=\"Slim incomplete\"",
       "after": "    [[ $total_failed -eq 0 ]] || title=\"部分应用未能精简\""
     },
@@ -1310,6 +1400,11 @@
       "file": "bin/slim.sh",
       "before": "    [[ ${#details[@]} -gt 0 ]] || details+=(\"No apps were slimmed\")",
       "after": "    [[ ${#details[@]} -gt 0 ]] || details+=(\"未精简任何应用\")"
+    },
+    {
+      "file": "bin/slim.sh",
+      "before": "    [[ -t 1 ]] && start_inline_spinner \"Scanning apps...\"",
+      "after": "    [[ -t 1 ]] && start_inline_spinner \"正在扫描应用...\""
     },
     {
       "file": "bin/slim.sh",
@@ -1330,6 +1425,11 @@
       "file": "bin/slim.sh",
       "before": "    echo \"App updates bring the Intel code back.\"",
       "after": "    echo \"应用更新后 Intel 代码会恢复。\""
+    },
+    {
+      "file": "bin/slim.sh",
+      "before": "    echo \"Apps protected by ~/.config/mole/whitelist are skipped.\"",
+      "after": "    echo \"受 ~/.config/mole/whitelist 保护的应用将被跳过。\""
     },
     {
       "file": "bin/slim.sh",
@@ -1878,6 +1978,21 @@
     },
     {
       "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\t\tm.status = fmt.Sprintf(\"Cannot move %s to Trash, size unknown\", selected.Name)",
+      "after": "\t\t\t\t\tm.status = fmt.Sprintf(\"无法将 %s 移至废纸篓，大小未知\", selected.Name)"
+    },
+    {
+      "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\t\tm.status = fmt.Sprintf(\"Moved %d items to Trash\", msg.count)",
+      "after": "\t\t\t\t\tm.status = fmt.Sprintf(\"已将 %d 项移至废纸篓\", msg.count)"
+    },
+    {
+      "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\t\tm.status = fmt.Sprintf(\"Moved %d items to Trash, some failed: %v\", msg.count, msg.err)",
+      "after": "\t\t\t\t\tm.status = fmt.Sprintf(\"已将 %d 项移至废纸篓，部分失败：%v\", msg.count, msg.err)"
+    },
+    {
+      "file": "cmd/analyze/update.go",
       "before": "\t\t\t\t\tm.status = fmt.Sprintf(\"Moving to Trash... %s items\", formatNumber(count))",
       "after": "\t\t\t\t\tm.status = fmt.Sprintf(\"正在移入废纸篓… %s 项\", formatNumber(count))"
     },
@@ -1918,6 +2033,11 @@
     },
     {
       "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\tm.status = \"Nothing to move to Trash\"",
+      "after": "\t\t\t\tm.status = \"没有可移至废纸篓的内容\""
+    },
+    {
+      "file": "cmd/analyze/update.go",
       "before": "\t\t\t\tm.status = fmt.Sprintf(\"%d selected, %s\", count, measuredSizeLabel(size, state))",
       "after": "\t\t\t\tm.status = fmt.Sprintf(\"已选择 %d 项，%s\", count, measuredSizeLabel(size, state))"
     },
@@ -1928,8 +2048,23 @@
     },
     {
       "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\tm.status = fmt.Sprintf(\"Failed to move to Trash: %v\", msg.err)",
+      "after": "\t\t\t\tm.status = fmt.Sprintf(\"移至废纸篓失败：%v\", msg.err)"
+    },
+    {
+      "file": "cmd/analyze/update.go",
       "before": "\t\t\t\tm.status = fmt.Sprintf(\"Loaded cached data for %s, refreshing...\", displayPath(m.path))",
       "after": "\t\t\t\tm.status = fmt.Sprintf(\"已加载 %s 的缓存数据，正在刷新…\", displayPath(m.path))"
+    },
+    {
+      "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\tm.status = fmt.Sprintf(\"Moved %d items to Trash\", msg.count)",
+      "after": "\t\t\t\tm.status = fmt.Sprintf(\"已将 %d 项移至废纸篓\", msg.count)"
+    },
+    {
+      "file": "cmd/analyze/update.go",
+      "before": "\t\t\t\tm.status = fmt.Sprintf(\"Moving %s to Trash...\", filepath.Base(targetPath))",
+      "after": "\t\t\t\tm.status = fmt.Sprintf(\"正在将 %s 移至废纸篓…\", filepath.Base(targetPath))"
     },
     {
       "file": "cmd/analyze/update.go",
@@ -1965,6 +2100,11 @@
       "file": "cmd/analyze/update.go",
       "before": "\t\t\tm.status = \"Filter: type to match, Enter to apply, Esc to clear\"",
       "after": "\t\t\tm.status = \"筛选：输入以匹配，回车应用，Esc 清除\""
+    },
+    {
+      "file": "cmd/analyze/update.go",
+      "before": "\t\t\tm.status = \"Move to Trash is available after the scan finishes\"",
+      "after": "\t\t\tm.status = \"扫描完成后即可移至废纸篓\""
     },
     {
       "file": "cmd/analyze/update.go",
@@ -2010,6 +2150,11 @@
       "file": "cmd/analyze/update.go",
       "before": "\t\t\tm.status = fmt.Sprintf(\"Loaded cached data for %s, refreshing...\", displayPath(m.path))",
       "after": "\t\t\tm.status = fmt.Sprintf(\"已加载 %s 的缓存数据，正在刷新…\", displayPath(m.path))"
+    },
+    {
+      "file": "cmd/analyze/update.go",
+      "before": "\t\t\tm.status = fmt.Sprintf(\"Moving %d items to Trash...\", len(pathsToDelete))",
+      "after": "\t\t\tm.status = fmt.Sprintf(\"正在将 %d 项移至废纸篓…\", len(pathsToDelete))"
     },
     {
       "file": "cmd/analyze/update.go",
@@ -2150,6 +2295,41 @@
       "file": "cmd/analyze/view.go",
       "before": "\t\t\tfmt.Fprintf(&b, \"  %sFilter:%s %s%s  %s(%d matches)%s\\n\\n\",",
       "after": "\t\t\tfmt.Fprintf(&b, \"  %s筛选：%s %s%s  %s(%d 个匹配)%s\\n\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%s%d local %s · snapshot-only space is not listed below%s%s\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s%d 个本地%s · 仅快照占用的空间未在下方列出%s%s\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%s%s%s%s Moving to Trash, please wait...\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s%s%s%s 正在移至废纸篓，请稍候…\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%s%s%s%s Moving to Trash: %s%s items%s moved, please wait...\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s%s%s%s 正在移至废纸篓：已移动 %s%s 项%s，请稍候…\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%sApp bundle: only the bundle moves to Trash. Use %s to also remove its support files.%s\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s应用包：仅应用本体会移至废纸篓。使用 %s 可同时移除支持文件。%s\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%sMove to Trash:%s %d items, %s  %sPress Enter to confirm  |  ESC cancel%s\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s移至废纸篓：%s %d 项，%s  %s按回车确认  |  ESC 取消%s\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%sMove to Trash:%s %s, %s  %sPress Enter to confirm  |  ESC cancel%s\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s移至废纸篓：%s %s，%s  %s按回车确认  |  ESC 取消%s\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"%sOnly the app bundle moves to Trash. Use mo uninstall <App> to also remove support files.%s\\n\",",
+      "after": "\t\t\tfmt.Fprintf(&b, \"%s仅应用本体会移至废纸篓。使用 mo uninstall <应用> 可同时移除支持文件。%s\\n\","
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2398,6 +2578,11 @@
     },
     {
       "file": "cmd/status/view.go",
+      "before": "\t\t\tlines = append(lines, fmt.Sprintf(\"Draw   %.1fW\", thermal.SystemPower))",
+      "after": "\t\t\tlines = append(lines, fmt.Sprintf(\"功耗   %.1fW\", thermal.SystemPower))"
+    },
+    {
+      "file": "cmd/status/view.go",
       "before": "\t\t\tlines = append(lines, fmt.Sprintf(\"Health %s  %s\", batteryProgressBar(float64(b.Capacity)), capacityText))",
       "after": "\t\t\tlines = append(lines, fmt.Sprintf(\"健康度 %s  %s\", batteryProgressBar(float64(b.Capacity)), capacityText))"
     },
@@ -2445,6 +2630,11 @@
       "file": "cmd/status/view.go",
       "before": "\t\t\"%s at %.1f%% for %s (threshold %.1f%%)\",",
       "after": "\t\t\"%s 达到 %.1f%% 持续 %s（阈值 %.1f%%）\","
+    },
+    {
+      "file": "cmd/status/view.go",
+      "before": "\t\tRender(\"Terminal too small. Enlarge the window to view status.\")",
+      "after": "\t\tRender(\"终端窗口过小，请放大窗口以查看状态。\")"
     },
     {
       "file": "cmd/status/view.go",
@@ -2707,6 +2897,21 @@
       "after": "\ttitle := titleStyle.Render(\"状态\")"
     },
     {
+      "file": "cmd/status/view.go",
+      "before": "var statusKeyHints = []string{\"K Cat\", \"C Cores\", \"Esc/Q Quit\"}",
+      "after": "var statusKeyHints = []string{\"K 逗猫\", \"C 核心\", \"Esc/Q 退出\"}"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "                    \"Simulator device data\" \\",
+      "after": "                    \"模拟器设备数据\" \\"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "                    \"Simulator device data\" || {",
+      "after": "                    \"模拟器设备数据\" || {"
+    },
+    {
       "file": "lib/clean/app_caches.sh",
       "before": "                    \"Xcode cache\" \\",
       "after": "                    \"Xcode 缓存\" \\"
@@ -2798,6 +3003,11 @@
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "            \"Cursor cache\"",
+      "after": "            \"Cursor 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "            \"Microsoft Teams legacy cache\"",
       "after": "            \"Microsoft Teams 旧版缓存\""
     },
@@ -2863,13 +3073,43 @@
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "            ~/Library/Application\\ Support/CodeBuddyExtension/Cache/* \"CodeBuddy Extension cache\" || codebuddy_rc=$?",
+      "after": "            ~/Library/Application\\ Support/CodeBuddyExtension/Cache/* \"CodeBuddy Extension 缓存\" || codebuddy_rc=$?"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "            ~/Library/Application\\ Support/CodeBuddyExtension/logs/* \"CodeBuddy Extension logs\" || codebuddy_rc=$?",
       "after": "            ~/Library/Application\\ Support/CodeBuddyExtension/logs/* \"CodeBuddy Extension 日志\" || codebuddy_rc=$?"
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "        \"${cache_targets[@]}\" \"Notion web cache\"",
+      "after": "        \"${cache_targets[@]}\" \"Notion 网页缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "        \"VS Code cache\"",
       "after": "        \"VS Code 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "        \"Vesktop cache\"",
+      "after": "        \"Vesktop 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "        \"Zed npm cache\"",
+      "after": "        \"Zed npm 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "        _dev_safe_clean_process_guarded _codebuddy_shared_cache_running \"CodeBuddy\" \"CodeBuddy Extension cache\" \\",
+      "after": "        _dev_safe_clean_process_guarded _codebuddy_shared_cache_running \"CodeBuddy\" \"CodeBuddy Extension 缓存\" \\"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "        _dev_safe_clean_process_guarded _codebuddy_shared_cache_running \"CodeBuddy\" \"CodeBuddy Extension logs\" \\",
+      "after": "        _dev_safe_clean_process_guarded _codebuddy_shared_cache_running \"CodeBuddy\" \"CodeBuddy Extension 日志\" \\"
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -3083,6 +3323,31 @@
     },
     {
       "file": "lib/clean/app_caches.sh",
+      "before": "        ~/Library/Caches/Adobe/* \"Adobe cache\" || adobe_rc=$?",
+      "after": "        ~/Library/Caches/Adobe/* \"Adobe 缓存\" || adobe_rc=$?"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "        ~/Library/Caches/com.adobe.*/* \"Adobe app caches\" || adobe_rc=$?",
+      "after": "        ~/Library/Caches/com.adobe.*/* \"Adobe 应用缓存\" || adobe_rc=$?"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "    _dev_safe_clean_process_guarded _adobe_app_running \"Adobe\" \"Adobe app caches\" \\",
+      "after": "    _dev_safe_clean_process_guarded _adobe_app_running \"Adobe\" \"Adobe 应用缓存\" \\"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "    _dev_safe_clean_process_guarded _adobe_app_running \"Adobe\" \"Adobe cache\" \\",
+      "after": "    _dev_safe_clean_process_guarded _adobe_app_running \"Adobe\" \"Adobe 缓存\" \\"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "    _dev_safe_clean_process_guarded _adobe_media_cache_running \"Adobe\" \"Adobe media cache files\" \\",
+      "after": "    _dev_safe_clean_process_guarded _adobe_media_cache_running \"Adobe\" \"Adobe 媒体缓存文件\" \\"
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
       "before": "    local project_label=\"projects\"",
       "after": "    local project_label=\"个项目\""
     },
@@ -3105,6 +3370,11 @@
       "file": "lib/clean/app_caches.sh",
       "before": "    mole_safe_clean_app_cache \"Slack\" ~/Library/Application\\ Support/Slack/Cache/* \"Slack cache\"",
       "after": "    mole_safe_clean_app_cache \"Slack\" ~/Library/Application\\ Support/Slack/Cache/* \"Slack 缓存\""
+    },
+    {
+      "file": "lib/clean/app_caches.sh",
+      "before": "    safe_clean \"${_MOLE_STALE_FILES[@]}\" \"Update package leftovers\"",
+      "after": "    safe_clean \"${_MOLE_STALE_FILES[@]}\" \"更新包残留\""
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -3983,6 +4253,11 @@
     },
     {
       "file": "lib/clean/caches.sh",
+      "before": "        echo -e \"${GRAY}You may see ${GREEN}${#tcc_dirs[@]} permission dialogs${NC}${GRAY}, allow each one so these caches can be cleaned.${NC}\"",
+      "after": "        echo -e \"${GRAY}您可能会看到 ${GREEN}${#tcc_dirs[@]} 个权限弹窗${NC}${GRAY}，请逐一允许以便清理这些缓存。${NC}\""
+    },
+    {
+      "file": "lib/clean/caches.sh",
       "before": "        echo -e \"${GRAY}macOS will request permissions to access Library folders.${NC}\"",
       "after": "        echo -e \"${GRAY}macOS 将请求访问资源库文件夹的权限。${NC}\""
     },
@@ -3990,6 +4265,11 @@
       "file": "lib/clean/caches.sh",
       "before": "        echo -ne \"${PURPLE}${ICON_ARROW}${NC} Press ${GREEN}Enter${NC} to continue: \"",
       "after": "        echo -ne \"${PURPLE}${ICON_ARROW}${NC} 按 ${GREEN}回车${NC} 继续：\""
+    },
+    {
+      "file": "lib/clean/caches.sh",
+      "before": "        if [[ -t 1 ]]; then start_section_spinner \"Checking project caches...\"; fi",
+      "after": "        if [[ -t 1 ]]; then start_section_spinner \"正在检查项目缓存...\"; fi"
     },
     {
       "file": "lib/clean/caches.sh",
@@ -4393,6 +4673,16 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "            echo -e \"  ${YELLOW}${ICON_DRY_RUN}${NC} $description · would prune dangling images\"",
+      "after": "            echo -e \"  ${YELLOW}${ICON_DRY_RUN}${NC} $description · 将清理悬空镜像\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "            echo -e \"  ${YELLOW}${ICON_DRY_RUN}${NC} $description · would prune, build cache unused for 7 days\"",
+      "after": "            echo -e \"  ${YELLOW}${ICON_DRY_RUN}${NC} $description · 将清理闲置满 7 天的构建缓存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "            echo -e \"  ${YELLOW}${ICON_DRY_RUN}${NC} $description · would skip (whitelist)\"",
       "after": "            echo -e \"  ${YELLOW}${ICON_DRY_RUN}${NC} $description · 将跳过（白名单）\""
     },
@@ -4538,6 +4828,16 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        \"${_MOLE_POSTMAN_ENTRIES[@]}\" \"Postman partition caches\" || clean_rc=$?",
+      "after": "        \"${_MOLE_POSTMAN_ENTRIES[@]}\" \"Postman 分区缓存\" || clean_rc=$?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        \"${traces[@]}\" \"Instruments unsaved traces\" || rc=$?",
+      "after": "        \"${traces[@]}\" \"Instruments 未保存追踪记录\" || rc=$?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        \"Antigravity Graphite cache\" \"$ag_profile/GraphiteDawnCache\"/* \"Antigravity Graphite cache\" || return 0",
       "after": "        \"Antigravity Graphite 缓存\" \"$ag_profile/GraphiteDawnCache\"/* \"Antigravity Graphite 缓存\" || return 0"
     },
@@ -4598,6 +4898,11 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        \"Dart analysis cache\" \\",
+      "after": "        \"Dart 分析缓存\" \\"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        \"PyInstaller binary cache\" \\",
       "after": "        \"PyInstaller 二进制缓存\" \\"
     },
@@ -4615,6 +4920,11 @@
       "file": "lib/clean/dev.sh",
       "before": "        \"Simulator runtime cache\" || return 0",
       "after": "        \"模拟器运行时缓存\" || return 0"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        \"T3 Code caches\" \"${targets[@]}\" \"T3 Code caches\" || return 0",
+      "after": "        \"T3 Code 缓存\" \"${targets[@]}\" \"T3 Code 缓存\" || return 0"
     },
     {
       "file": "lib/clean/dev.sh",
@@ -4638,6 +4948,11 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        UV_LOCK_TIMEOUT=\"$MOLE_TIMEOUT_SHORT_QUERY_SEC\" clean_tool_cache \"uv cache\" \"$uv_cache_path\" run_with_timeout \"$MOLE_TIMEOUT_PKG_CLEANUP_SEC\" uv cache prune || return $?",
+      "after": "        UV_LOCK_TIMEOUT=\"$MOLE_TIMEOUT_SHORT_QUERY_SEC\" clean_tool_cache \"uv 缓存\" \"$uv_cache_path\" run_with_timeout \"$MOLE_TIMEOUT_PKG_CLEANUP_SEC\" uv cache prune || return $?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        [[ -t 1 ]] && start_section_spinner \"Cleaning $display_name...\"",
       "after": "        [[ -t 1 ]] && start_section_spinner \"正在清理 $display_name...\""
     },
@@ -4650,6 +4965,16 @@
       "file": "lib/clean/dev.sh",
       "before": "        _dev_safe_clean_owner_absent_cache bun_process_state \"bun\" \"$bun_default_cache\"/* \"Orphaned bun cache\"",
       "after": "        _dev_safe_clean_owner_absent_cache bun_process_state \"bun\" \"$bun_default_cache\"/* \"残留的 bun 缓存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        _dev_safe_clean_owner_absent_cache uv_process_state \"uv\" \"$uv_cache_path\"/* \"uv cache\"",
+      "after": "        _dev_safe_clean_owner_absent_cache uv_process_state \"uv\" \"$uv_cache_path\"/* \"uv 缓存\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        clean_tool_cache \"bun cache\" \"$bun_cache_path\" \\",
+      "after": "        clean_tool_cache \"bun 缓存\" \"$bun_cache_path\" \\"
     },
     {
       "file": "lib/clean/dev.sh",
@@ -4778,6 +5103,11 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        mole_report_guard_stop \"bun cache\" mole_defer_cleanup_family \"bun\"",
+      "after": "        mole_report_guard_stop \"bun 缓存\" mole_defer_cleanup_family \"bun\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        safe_clean \"$corepack_home\"/* \"Corepack cache\"",
       "after": "        safe_clean \"$corepack_home\"/* \"Corepack 缓存\""
     },
@@ -4828,6 +5158,16 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        safe_find_delete \"$HOME/.local/share/cursor-agent\" \"*.log\" \"$MOLE_LOG_AGE_DAYS\" \"f\" \"Cursor Agent logs\" || cursor_logs_rc=$?",
+      "after": "        safe_find_delete \"$HOME/.local/share/cursor-agent\" \"*.log\" \"$MOLE_LOG_AGE_DAYS\" \"f\" \"Cursor Agent 日志\" || cursor_logs_rc=$?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        safe_find_delete \"$cursor_worker_dir\" \"cursor-agent-worker-*.log\" \"$MOLE_LOG_AGE_DAYS\" \"f\" \"Cursor Agent worker logs\" || cursor_worker_logs_rc=$?",
+      "after": "        safe_find_delete \"$cursor_worker_dir\" \"cursor-agent-worker-*.log\" \"$MOLE_LOG_AGE_DAYS\" \"f\" \"Cursor Agent 工作进程日志\" || cursor_worker_logs_rc=$?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        start_section_spinner \"Checking npm cache path...\"",
       "after": "        start_section_spinner \"正在检查 npm 缓存路径...\""
     },
@@ -4840,6 +5180,11 @@
       "file": "lib/clean/dev.sh",
       "before": "        start_section_spinner \"Cleaning GitHub CLI cache...\"",
       "after": "        start_section_spinner \"正在清理 GitHub CLI 缓存...\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "    [[ -t 1 ]] && start_section_spinner \"Pruning Docker build cache...\"",
+      "after": "    [[ -t 1 ]] && start_section_spinner \"正在清理 Docker 构建缓存...\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -4868,6 +5213,21 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "    _dev_safe_clean_process_guarded _instruments_running \"Instruments\" \"Instruments unsaved traces\" \\",
+      "after": "    _dev_safe_clean_process_guarded _instruments_running \"Instruments\" \"Instruments 未保存追踪记录\" \\"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "    _dev_safe_clean_process_guarded postman_partition_cache_state \"Postman\" \"Postman partition caches\" \\",
+      "after": "    _dev_safe_clean_process_guarded postman_partition_cache_state \"Postman\" \"Postman 分区缓存\" \\"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "    check_multiple_versions \"$ndk_dir\" \"Android NDK versions\" \"$newest\"",
+      "after": "    check_multiple_versions \"$ndk_dir\" \"Android NDK 版本\" \"$newest\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "    echo -e \"  ${GRAY}${ICON_REVIEW}${NC} Codex runtimes · manual review${review_size}\"",
       "after": "    echo -e \"  ${GRAY}${ICON_REVIEW}${NC} Codex 运行时 · 需手动检查${review_size}\""
     },
@@ -4888,13 +5248,28 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "    if [[ -t 1 ]]; then start_section_spinner \"Checking bun cache path...\"; fi",
+      "after": "    if [[ -t 1 ]]; then start_section_spinner \"正在检查 bun 缓存路径...\"; fi"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "    local -a npm_descriptions=(\"npm cache directory\" \"npm logs\" \"npm prebuilds\")",
       "after": "    local -a npm_descriptions=(\"npm 缓存目录\" \"npm 日志\" \"npm prebuilds\")"
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "    local description=\"Docker build cache and dangling images\"",
+      "after": "    local description=\"Docker 构建缓存与悬空镜像\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "    local display_name=\"Codex crash reports\"",
       "after": "    local display_name=\"Codex 崩溃报告\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "    safe_clean \"$HOME/Library/Caches/pnpm\"/metadata*/* \"pnpm metadata cache\"",
+      "after": "    safe_clean \"$HOME/Library/Caches/pnpm\"/metadata*/* \"pnpm 元数据缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5388,6 +5763,11 @@
     },
     {
       "file": "lib/clean/project.sh",
+      "before": "                    echo -e \"${YELLOW}${ICON_WARNING}${NC} Skipped $display_item_path (in use; stop what has it open, then run mo purge again)\"",
+      "after": "                    echo -e \"${YELLOW}${ICON_WARNING}${NC} 已跳过 ${display_item_path}（正在使用中；请先关闭占用程序，再重新运行 mo purge）\""
+    },
+    {
+      "file": "lib/clean/project.sh",
       "before": "                    group_size_label=\"${group_size_label} + unknown\"",
       "after": "                    group_size_label=\"${group_size_label} + 未知\""
     },
@@ -5410,6 +5790,11 @@
       "file": "lib/clean/project.sh",
       "before": "                echo -e \"${YELLOW}${ICON_WARNING}${NC} Skipped $display_item_path (could not inspect contents; re-run mo purge to review it again)\"",
       "after": "                echo -e \"${YELLOW}${ICON_WARNING}${NC} 已跳过 ${display_item_path}（无法检查内容；请重新运行 mo purge 再次检查）\""
+    },
+    {
+      "file": "lib/clean/project.sh",
+      "before": "                echo -e \"${YELLOW}${ICON_WARNING}${NC} Skipped $display_item_path (in use; stop what has it open, then run mo purge again)\"",
+      "after": "                echo -e \"${YELLOW}${ICON_WARNING}${NC} 已跳过 ${display_item_path}（正在使用中；请先关闭占用程序，再重新运行 mo purge）\""
     },
     {
       "file": "lib/clean/project.sh",
@@ -5455,6 +5840,11 @@
       "file": "lib/clean/project.sh",
       "before": "            echo -e \"${GRAY}Purge cancelled${NC}\"",
       "after": "            echo -e \"${GRAY}清理已取消${NC}\""
+    },
+    {
+      "file": "lib/clean/project.sh",
+      "before": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} No old project artifacts to clean\"",
+      "after": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} 没有需要清理的旧项目构建产物\""
     },
     {
       "file": "lib/clean/project.sh",
@@ -5672,6 +6062,21 @@
       "after": "    local item_text=\"个构建产物\""
     },
     {
+      "file": "lib/clean/snapshots.sh",
+      "before": "            \"from $(mole_join_names \"${owners[@]}\"), deleted files keep using space until removed\"",
+      "after": "            \"来自 $(mole_join_names \"${owners[@]}\")，快照移除前已删文件仍会占用空间\""
+    },
+    {
+      "file": "lib/clean/snapshots.sh",
+      "before": "        mole_review_row \"APFS snapshots\" \"\" \"$app_count\" \\",
+      "after": "        mole_review_row \"APFS 快照\" \"\" \"$app_count\" \\"
+    },
+    {
+      "file": "lib/clean/snapshots.sh",
+      "before": "        mole_review_row \"Time Machine local snapshots\" \"\" \"$tm_count\" \"macOS removes them when space runs low\"",
+      "after": "        mole_review_row \"Time Machine 本地快照\" \"\" \"$tm_count\" \"空间不足时 macOS 会自动移除\""
+    },
+    {
       "file": "lib/clean/system.sh",
       "before": "                        echo -e \"  ${YELLOW}!${NC} Could not delete from bundle: $backup_name\"",
       "after": "                        echo -e \"  ${YELLOW}!${NC} 无法从备份包中删除：$backup_name\""
@@ -5715,6 +6120,16 @@
       "file": "lib/clean/system.sh",
       "before": "            echo -e \"  ${YELLOW}!${NC} Time Machine cleanup · skipped (status unknown)\"",
       "after": "            echo -e \"  ${YELLOW}!${NC} Time Machine 清理 · 已跳过（状态未知）\""
+    },
+    {
+      "file": "lib/clean/system.sh",
+      "before": "            echo -e \"  ${YELLOW}!${NC} Time Machine snapshots · skipped (backup in progress)\"",
+      "after": "            echo -e \"  ${YELLOW}!${NC} Time Machine 快照 · 已跳过（备份进行中）\""
+    },
+    {
+      "file": "lib/clean/system.sh",
+      "before": "            echo -e \"  ${YELLOW}!${NC} Time Machine snapshots · skipped (status unknown)\"",
+      "after": "            echo -e \"  ${YELLOW}!${NC} Time Machine 快照 · 已跳过（状态未知）\""
     },
     {
       "file": "lib/clean/system.sh",
@@ -5888,6 +6303,11 @@
     },
     {
       "file": "lib/clean/system.sh",
+      "before": "        start_section_spinner \"Checking Time Machine status...\"",
+      "after": "        start_section_spinner \"正在检查 Time Machine 状态…\""
+    },
+    {
+      "file": "lib/clean/system.sh",
       "before": "        start_section_spinner \"Checking backup volumes...\"",
       "after": "        start_section_spinner \"正在检查备份卷…\""
     },
@@ -6003,8 +6423,23 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "                    ~/Library/Caches/BraveSoftware/Brave-Browser/* \"Brave cache\" || true",
+      "after": "                    ~/Library/Caches/BraveSoftware/Brave-Browser/* \"Brave 缓存\" || true"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "                _report_large_or_stop \"Compiled model cache (${compiled_owner##*/})\" \"$compiled_path\" \"$compiled_timeout\" \"\" exact || {",
+      "after": "                _report_large_or_stop \"已编译模型缓存（${compiled_owner##*/}）\" \"$compiled_path\" \"$compiled_timeout\" \"\" exact || {"
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "                _report_large_review_row \"macOS installer\" \"$installer_human\" \"$installer_path\"",
       "after": "                _report_large_review_row \"macOS 安装包\" \"$installer_human\" \"$installer_path\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "                _user_safe_clean_process_guarded is_brave_browser_running \"Brave\" \"Brave cache\" \\",
+      "after": "                _user_safe_clean_process_guarded is_brave_browser_running \"Brave\" \"Brave 缓存\" \\"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6093,6 +6528,16 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "                mole_report_guard_stop \"Brave cache\" mole_defer_cleanup_family \"Brave\"",
+      "after": "                mole_report_guard_stop \"Brave 缓存\" mole_defer_cleanup_family \"Brave\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "                mole_review_row \"Docker storage\" \"\" \"\" \"$docker_detail\"",
+      "after": "                mole_review_row \"Docker 存储\" \"\" \"\" \"$docker_detail\""
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "                start_section_spinner \"Cleaning old Mail attachments...\"",
       "after": "                start_section_spinner \"正在清理旧的邮件附件…\""
     },
@@ -6105,6 +6550,11 @@
       "file": "lib/clean/user.sh",
       "before": "                ~/Library/Caches/Chromium/* \"Chromium cache\" || true",
       "after": "                ~/Library/Caches/Chromium/* \"Chromium 缓存\" || true"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "                ~/Library/Caches/Google/Chrome/* \"Chrome cache\" || true",
+      "after": "                ~/Library/Caches/Google/Chrome/* \"Chrome 缓存\" || true"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6125,6 +6575,11 @@
       "file": "lib/clean/user.sh",
       "before": "            _user_safe_clean_process_guarded is_chromium_running \"Chromium\" \"Chromium cache\" \\",
       "after": "            _user_safe_clean_process_guarded is_chromium_running \"Chromium\" \"Chromium 缓存\" \\"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            _user_safe_clean_process_guarded is_google_chrome_running \"Chrome\" \"Chrome cache\" \\",
+      "after": "            _user_safe_clean_process_guarded is_google_chrome_running \"Chrome\" \"Chrome 缓存\" \\"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6270,6 +6725,16 @@
       "file": "lib/clean/user.sh",
       "before": "            local _dia_skip_reason=\"Dia running\"",
       "after": "            local _dia_skip_reason=\"Dia 正在运行\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            mole_report_guard_stop \"BrowserOS profile caches\" debug_log \"BrowserOS is running, skipping BrowserOS profile caches\"",
+      "after": "            mole_report_guard_stop \"BrowserOS 配置缓存\" debug_log \"BrowserOS is running, skipping BrowserOS profile caches\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            mole_report_guard_stop \"Chrome cache\" mole_defer_cleanup_family \"Chrome\"",
+      "after": "            mole_report_guard_stop \"Chrome 缓存\" mole_defer_cleanup_family \"Chrome\""
     },
     {
       "file": "lib/clean/user.sh",
@@ -6433,6 +6898,51 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/*/DawnGraphiteCache/* \"BrowserOS Dawn Graphite cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/*/DawnGraphiteCache/* \"BrowserOS Dawn Graphite 缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/*/DawnWebGPUCache/* \"BrowserOS Dawn WebGPU cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/*/DawnWebGPUCache/* \"BrowserOS Dawn WebGPU 缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/*/GPUCache/* \"BrowserOS GPU cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/*/GPUCache/* \"BrowserOS GPU 缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/Crashpad/completed/* \"BrowserOS crash reports\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/Crashpad/completed/* \"BrowserOS 崩溃报告\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/GPUPersistentCache/* \"BrowserOS GPU persistent cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/GPUPersistentCache/* \"BrowserOS GPU 持久缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/GrShaderCache/* \"BrowserOS GR shader cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/GrShaderCache/* \"BrowserOS GR 着色器缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/GraphiteDawnCache/* \"BrowserOS Dawn cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/GraphiteDawnCache/* \"BrowserOS Dawn 缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/ShaderCache/* \"BrowserOS shader cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/ShaderCache/* \"BrowserOS 着色器缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Application\\ Support/BrowserOS/component_crx_cache/* \"BrowserOS component cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/BrowserOS/component_crx_cache/* \"BrowserOS 组件缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "            safe_clean ~/Library/Application\\ Support/Dia/User\\ Data/*/DawnGraphiteCache/* \"Dia Dawn Graphite cache\"",
       "after": "            safe_clean ~/Library/Application\\ Support/Dia/User\\ Data/*/DawnGraphiteCache/* \"Dia Dawn Graphite 缓存\""
     },
@@ -6548,6 +7058,16 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Caches/BrowserOS/*/Cache/* \"BrowserOS HTTP cache\"",
+      "after": "            safe_clean ~/Library/Caches/BrowserOS/*/Cache/* \"BrowserOS HTTP 缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            safe_clean ~/Library/Caches/BrowserOS/*/Code\\ Cache/* \"BrowserOS code cache\"",
+      "after": "            safe_clean ~/Library/Caches/BrowserOS/*/Code\\ Cache/* \"BrowserOS 代码缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "            safe_clean ~/Library/Caches/Dia/User\\ Data/*/Cache/* \"Dia HTTP cache\"",
       "after": "            safe_clean ~/Library/Caches/Dia/User\\ Data/*/Cache/* \"Dia HTTP 缓存\""
     },
@@ -6560,6 +7080,11 @@
       "file": "lib/clean/user.sh",
       "before": "            start_section_spinner \"Measuring Trash...\"",
       "after": "            start_section_spinner \"正在测量废纸篓...\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            start_section_spinner \"Scanning large files...\"",
+      "after": "            start_section_spinner \"正在扫描大体积目录...\""
     },
     {
       "file": "lib/clean/user.sh",
@@ -6590,6 +7115,11 @@
       "file": "lib/clean/user.sh",
       "before": "        _report_large_or_stop \"OrbStack data\" \"$orbstack_data\" || return $?",
       "after": "        _report_large_or_stop \"OrbStack 数据\" \"$orbstack_data\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "        _report_large_or_stop \"mise ${mise_tool_dir##*/} installs\" \"$mise_tool_dir\" || return $?",
+      "after": "        _report_large_or_stop \"mise ${mise_tool_dir##*/} 安装\" \"$mise_tool_dir\" || return $?"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6743,6 +7273,11 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "        mole_review_row \"AI agent worktrees\" \"$container\" \"$(bytes_to_human \"$((size_kb * 1024))\")\" \"$owner\"",
+      "after": "        mole_review_row \"AI 代理工作树\" \"$container\" \"$(bytes_to_human \"$((size_kb * 1024))\")\" \"$owner\""
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "        safe_clean ~/Library/Application\\ Support/Yandex/YandexBrowser/*/GPUCache/* \"Yandex GPU cache\"",
       "after": "        safe_clean ~/Library/Application\\ Support/Yandex/YandexBrowser/*/GPUCache/* \"Yandex GPU 缓存\""
     },
@@ -6820,6 +7355,11 @@
       "file": "lib/clean/user.sh",
       "before": "        safe_clean ~/Library/Caches/net.imput.helium/* \"Helium cache\"",
       "after": "        safe_clean ~/Library/Caches/net.imput.helium/* \"Helium 缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "        safe_find_delete \"$crash_reporter_dir\" \"*\" \"$support_age_days\" \"f\" \"Crash reporter data\" || crash_reporter_rc=$?",
+      "after": "        safe_find_delete \"$crash_reporter_dir\" \"*\" \"$support_age_days\" \"f\" \"崩溃报告数据\" || crash_reporter_rc=$?"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6928,8 +7468,33 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "    _container_cache_budget_note \"$budget_hit\" \"Group Containers logs/caches\"",
+      "after": "    _container_cache_budget_note \"$budget_hit\" \"Group Containers 日志与缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _container_cache_budget_note \"$budget_hit\" \"Sandboxed app caches\"",
+      "after": "    _container_cache_budget_note \"$budget_hit\" \"沙盒应用缓存\""
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "    _report_large_or_stop \"Anaconda packages\" \"$HOME/anaconda3/pkgs\" || return $?",
       "after": "    _report_large_or_stop \"Anaconda 包\" \"$HOME/anaconda3/pkgs\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _report_large_or_stop \"Android emulators\" \"$android_avd_root\" \"\" \"date\" || return $?",
+      "after": "    _report_large_or_stop \"Android 模拟器\" \"$android_avd_root\" \"\" \"date\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _report_large_or_stop \"Android system images\" \"$android_sdk_root/system-images\" || return $?",
+      "after": "    _report_large_or_stop \"Android 系统映像\" \"$android_sdk_root/system-images\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _report_large_or_stop \"Colima VM data\" \"$HOME/.colima/_lima\" || return $?",
+      "after": "    _report_large_or_stop \"Colima 虚拟机数据\" \"$HOME/.colima/_lima\" || return $?"
     },
     {
       "file": "lib/clean/user.sh",
@@ -6945,6 +7510,21 @@
       "file": "lib/clean/user.sh",
       "before": "    _report_large_or_stop \"Conductor workspaces\" \"$HOME/Conductor/workspaces\" || return $?",
       "after": "    _report_large_or_stop \"Conductor 工作区\" \"$HOME/Conductor/workspaces\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _report_large_or_stop \"FVM Flutter SDKs\" \"$fvm_versions\" || return $?",
+      "after": "    _report_large_or_stop \"FVM Flutter SDK\" \"$fvm_versions\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _report_large_or_stop \"Gradle caches\" \"$HOME/.gradle/caches\" || return $?",
+      "after": "    _report_large_or_stop \"Gradle 缓存\" \"$HOME/.gradle/caches\" || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "    _report_large_or_stop \"Hugging Face cache\" \"$hf_root\" || return $?",
+      "after": "    _report_large_or_stop \"Hugging Face 缓存\" \"$hf_root\" || return $?"
     },
     {
       "file": "lib/clean/user.sh",
@@ -7514,7 +8094,7 @@
     {
       "file": "lib/core/base.sh",
       "before": "mole_report_guard_stop() {",
-      "after": "mole_localize_guard_reason() { case \"$1\" in \"process state unknown\") printf '%s\\n' \"进程状态未知\" ;; \"process or cache path state unknown\") printf '%s\\n' \"进程或缓存路径状态未知\" ;; \"cache path unsafe\") printf '%s\\n' \"缓存路径不安全\" ;; \"symlinked module root\") printf '%s\\n' \"模块根目录是符号链接\" ;; \"updater state unknown\") printf '%s\\n' \"更新程序状态未知\" ;; \"open-file check unavailable\") printf '%s\\n' \"无法检查打开的文件\" ;; \"verification timed out\") printf '%s\\n' \"验证超时\" ;; \"size probe timed out\") printf '%s\\n' \"大小检测超时\" ;; \"removal timed out\") printf '%s\\n' \"移除操作超时\" ;; \"candidate replaced\") printf '%s\\n' \"候选项已被替换\" ;; \"candidate changed\") printf '%s\\n' \"候选项已变化\" ;; \"candidate identity changed\") printf '%s\\n' \"候选项标识已变化\" ;; \"current version changed\") printf '%s\\n' \"当前版本已变化\" ;; \"current version unknown\") printf '%s\\n' \"当前版本未知\" ;; \"production root changed\") printf '%s\\n' \"产品根目录已变化\" ;; \"policy changed\") printf '%s\\n' \"保护策略已变化\" ;; \"inventory interrupted\") printf '%s\\n' \"清单扫描被中断\" ;; \"inventory unknown\") printf '%s\\n' \"清单状态未知\" ;; \"active version changed\") printf '%s\\n' \"当前版本已变化\" ;; \"active version unknown\") printf '%s\\n' \"当前版本未知\" ;; \"retention changed\") printf '%s\\n' \"保留策略已变化\" ;; \"process state changed\") printf '%s\\n' \"进程状态已变化\" ;; \"staging entry changed\") printf '%s\\n' \"暂存项已变化\" ;; \"staging files opened\") printf '%s\\n' \"暂存文件正被占用\" ;; \"runtime state changed\") printf '%s\\n' \"运行时状态已变化\" ;; \"open files\") printf '%s\\n' \"文件正被占用\" ;; \"JianyingPro running\") printf '%s\\n' \"剪映专业版正在运行\" ;; \"Autodesk started\") printf '%s\\n' \"Autodesk 已启动\" ;; \"metadata unavailable\") printf '%s\\n' \"元数据不可用\" ;; \"owner cleanup failed\") printf '%s\\n' \"工具自身清理失败\" ;; \"cache path changed\") printf '%s\\n' \"缓存路径已变化\" ;; \"cache path state unknown\") printf '%s\\n' \"缓存路径状态未知\" ;; \"cache path leaves CARGO_HOME\") printf '%s\\n' \"缓存路径超出 CARGO_HOME\" ;; *) printf '%s\\n' \"$1\" ;; esac; }; mole_report_guard_stop() {"
+      "after": "mole_localize_guard_reason() { case \"$1\" in \"process state unknown\") printf '%s\\n' \"进程状态未知\" ;; \"process or cache path state unknown\") printf '%s\\n' \"进程或缓存路径状态未知\" ;; \"cache path unsafe\") printf '%s\\n' \"缓存路径不安全\" ;; \"symlinked module root\") printf '%s\\n' \"模块根目录是符号链接\" ;; \"updater state unknown\") printf '%s\\n' \"更新程序状态未知\" ;; \"open-file check unavailable\") printf '%s\\n' \"无法检查打开的文件\" ;; \"verification timed out\") printf '%s\\n' \"验证超时\" ;; \"size probe timed out\") printf '%s\\n' \"大小检测超时\" ;; \"removal timed out\") printf '%s\\n' \"移除操作超时\" ;; \"candidate replaced\") printf '%s\\n' \"候选项已被替换\" ;; \"candidate changed\") printf '%s\\n' \"候选项已变化\" ;; \"candidate identity changed\") printf '%s\\n' \"候选项标识已变化\" ;; \"current version changed\") printf '%s\\n' \"当前版本已变化\" ;; \"current version unknown\") printf '%s\\n' \"当前版本未知\" ;; \"production root changed\") printf '%s\\n' \"产品根目录已变化\" ;; \"policy changed\") printf '%s\\n' \"保护策略已变化\" ;; \"inventory interrupted\") printf '%s\\n' \"清单扫描被中断\" ;; \"inventory unknown\") printf '%s\\n' \"清单状态未知\" ;; \"active version changed\") printf '%s\\n' \"当前版本已变化\" ;; \"active version unknown\") printf '%s\\n' \"当前版本未知\" ;; \"retention changed\") printf '%s\\n' \"保留策略已变化\" ;; \"process state changed\") printf '%s\\n' \"进程状态已变化\" ;; \"staging entry changed\") printf '%s\\n' \"暂存项已变化\" ;; \"staging files opened\") printf '%s\\n' \"暂存文件正被占用\" ;; \"runtime state changed\") printf '%s\\n' \"运行时状态已变化\" ;; \"open files\") printf '%s\\n' \"文件正被占用\" ;; \"JianyingPro running\") printf '%s\\n' \"剪映专业版正在运行\" ;; \"Autodesk started\") printf '%s\\n' \"Autodesk 已启动\" ;; \"metadata unavailable\") printf '%s\\n' \"元数据不可用\" ;; \"owner cleanup failed\") printf '%s\\n' \"工具自身清理失败\" ;; \"cache path changed\") printf '%s\\n' \"缓存路径已变化\" ;; \"cache path state unknown\") printf '%s\\n' \"缓存路径状态未知\" ;; \"cache path leaves CARGO_HOME\") printf '%s\\n' \"缓存路径超出 CARGO_HOME\" ;; *\" started\") printf '%s 已启动\\n' \"${1% started}\" ;; *\" running\") printf '%s 正在运行\\n' \"${1% running}\" ;; *) printf '%s\\n' \"$1\" ;; esac; }; mole_report_guard_stop() {"
     },
     {
       "file": "lib/core/commands.sh",
@@ -7650,6 +8230,11 @@
       "file": "lib/core/common.sh",
       "before": "        start_inline_spinner \"Upgrading Mole...\"",
       "after": "        start_inline_spinner \"正在升级 Mole...\""
+    },
+    {
+      "file": "lib/core/common.sh",
+      "before": "    printf \"What's new in %s\\n\" \"$version\"",
+      "after": "    printf \"%s 更新内容\\n\" \"$version\""
     },
     {
       "file": "lib/core/file_ops.sh",
@@ -7833,6 +8418,11 @@
     },
     {
       "file": "lib/core/file_ops.sh",
+      "before": "        log_error \"Invalid age: $age_days, must be a non-negative integer of days or <N>m minutes\"",
+      "after": "        log_error \"无效的时间阈值：${age_days}，必须是非负整数天数或 <N>m 分钟\""
+    },
+    {
+      "file": "lib/core/file_ops.sh",
       "before": "        log_error \"Invalid age: $age_days, must be a non-negative integer of days\"",
       "after": "        log_error \"无效的天数：${age_days}，必须是非负整数\""
     },
@@ -7865,6 +8455,11 @@
       "file": "lib/core/file_ops.sh",
       "before": "        log_error \"Path validation failed: path traversal not allowed: $path\"",
       "after": "        log_error \"路径校验失败：不允许路径穿越：$path\""
+    },
+    {
+      "file": "lib/core/file_ops.sh",
+      "before": "        log_error \"Path validation failed: protection rules not loaded: $path\"",
+      "after": "        log_error \"路径校验失败：保护规则未加载：$path\""
     },
     {
       "file": "lib/core/file_ops.sh",
@@ -8130,6 +8725,11 @@
       "file": "lib/core/log.sh",
       "before": "    echo -e \"${GRAY}[DEBUG] Debug logging enabled. Session log: $DEBUG_LOG_FILE${NC}\" >&2",
       "after": "    echo -e \"${GRAY}[DEBUG] 调试日志已启用。会话日志：$DEBUG_LOG_FILE${NC}\" >&2"
+    },
+    {
+      "file": "lib/core/sudo.sh",
+      "before": "    echo -e \"${GRAY}Tip: run ${NC}mo touchid${GRAY} to use Touch ID instead of the password${NC}\"",
+      "after": "    echo -e \"${GRAY}提示：运行 ${NC}mo touchid${GRAY} 可使用 Touch ID 代替密码输入${NC}\""
     },
     {
       "file": "lib/core/sudo.sh",
@@ -9235,6 +9835,11 @@
       "file": "lib/optimize/tasks.sh",
       "before": "            opt_msg \"DNS cache refresh skipped, active VPN detected\"",
       "after": "            opt_msg \"已跳过 DNS 缓存刷新，检测到活动的 VPN\""
+    },
+    {
+      "file": "lib/optimize/tasks.sh",
+      "before": "            opt_msg \"DNS cache refresh skipped, macOS does not allow signaling mDNSResponder\"",
+      "after": "            opt_msg \"已跳过 DNS 缓存刷新，macOS 不允许向 mDNSResponder 发送信号\""
     },
     {
       "file": "lib/optimize/tasks.sh",
@@ -10465,6 +11070,26 @@
       "file": "lib/uninstall/batch.sh",
       "before": "        log_error \"Could not finish the uninstall scan ($_batch_scan_stage, exit $_scan_rc); nothing was removed\"",
       "after": "        log_error \"无法完成卸载扫描（${_batch_scan_stage}，退出码 ${_scan_rc}）；未移除任何内容\""
+    },
+    {
+      "file": "lib/uninstall/batch.sh",
+      "before": "        log_error \"Failed to create temporary file for file list $app_name\" >&2",
+      "after": "        log_error \"无法为 ${app_name} 创建文件列表临时文件\" >&2"
+    },
+    {
+      "file": "lib/uninstall/batch.sh",
+      "before": "        log_error \"Failed to create temporary file for helper id list $app_name\" >&2",
+      "after": "        log_error \"无法为 ${app_name} 创建辅助程序列表临时文件\" >&2"
+    },
+    {
+      "file": "lib/uninstall/batch.sh",
+      "before": "        log_error \"Failed to read decoded file list for $app_name\" >&2",
+      "after": "        log_error \"无法读取 ${app_name} 的解码文件列表\" >&2"
+    },
+    {
+      "file": "lib/uninstall/batch.sh",
+      "before": "        log_error \"Failed to read decoded helper id list for $app_name\" >&2",
+      "after": "        log_error \"无法读取 ${app_name} 的解码辅助程序列表\" >&2"
     },
     {
       "file": "lib/uninstall/batch.sh",

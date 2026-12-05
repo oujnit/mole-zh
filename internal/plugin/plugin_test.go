@@ -160,3 +160,45 @@ func TestWriteBatchRestoresEarlierFiles(t *testing.T) {
 		t.Fatalf("rollback failed: %q, writes=%d, err=%v", data, writes, err)
 	}
 }
+
+func TestPruneStorageRemovesStaleBackupsAndTempSources(t *testing.T) {
+	home := t.TempDir()
+	activeDir := filepath.Join(home, "backups", "1.75.0-active")
+	staleDir := filepath.Join(home, "backups", "1.74.0-stale")
+	staleSource := filepath.Join(home, "source-123456")
+	staleSyntax := filepath.Join(home, "syntax-999")
+	managerBackup := filepath.Join(home, ".manager-previous.keep")
+
+	for _, dir := range []string{activeDir, staleDir, staleSource} {
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	activeFile := filepath.Join(activeDir, "keep-hash")
+	orphanFile := filepath.Join(activeDir, "orphan-hash")
+	staleFile := filepath.Join(staleDir, "old-hash")
+	for _, file := range []string{activeFile, orphanFile, staleFile, staleSyntax, managerBackup} {
+		if err := os.WriteFile(file, []byte("fixture"), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	s := state{
+		Files: map[string]fileRecord{
+			"/opt/homebrew/Cellar/mole/1.75.0/libexec/mole": {Backup: activeFile, Hash: "h"},
+		},
+	}
+	pruneStorage(home, s)
+
+	if _, err := os.Stat(activeFile); err != nil {
+		t.Fatalf("active backup must be kept: %v", err)
+	}
+	if _, err := os.Stat(managerBackup); err != nil {
+		t.Fatalf("installer rollback binary must be kept: %v", err)
+	}
+	for _, removed := range []string{orphanFile, staleDir, staleSource, staleSyntax} {
+		if _, err := os.Stat(removed); !os.IsNotExist(err) {
+			t.Fatalf("expected %s to be pruned, got err=%v", removed, err)
+		}
+	}
+}
