@@ -1,5 +1,5 @@
 {
-  "base": "V1.75.0",
+  "base": "V1.76.0",
   "rules": [
     {
       "file": "bin/analyze.sh",
@@ -953,11 +953,6 @@
     },
     {
       "file": "bin/installer.sh",
-      "before": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} No installer files to clean\"",
-      "after": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} 没有需要清理的安装包\""
-    },
-    {
-      "file": "bin/installer.sh",
       "before": "            local scan_reason=\"incomplete\"",
       "after": "            local scan_reason=\"不完整\""
     },
@@ -978,13 +973,13 @@
     },
     {
       "file": "bin/installer.sh",
-      "before": "            summary_details+=(\"Removed ${GREEN}$total_deleted${NC} installers, freed ${GREEN}${freed_mb}MB${NC}\")",
-      "after": "            summary_details+=(\"已移除 ${GREEN}$total_deleted${NC} 个安装包，释放 ${GREEN}${freed_mb}MB${NC}\")"
+      "before": "            summary_details+=(\"Removed ${GREEN}$total_deleted${NC} installers, freed ${GREEN}${freed_human}${NC}\")",
+      "after": "            summary_details+=(\"已移除 ${GREEN}$total_deleted${NC} 个安装包，释放 ${GREEN}${freed_human}${NC}\")"
     },
     {
       "file": "bin/installer.sh",
-      "before": "            summary_details+=(\"Would remove ${GREEN}$total_deleted${NC} installers, free ${GREEN}${freed_mb}MB${NC}\")",
-      "after": "            summary_details+=(\"将移除 ${GREEN}$total_deleted${NC} 个安装包，释放 ${GREEN}${freed_mb}MB${NC}\")"
+      "before": "            summary_details+=(\"Would remove ${GREEN}$total_deleted${NC} installers, free ${GREEN}${freed_human}${NC}\")",
+      "after": "            summary_details+=(\"将移除 ${GREEN}$total_deleted${NC} 个安装包，释放 ${GREEN}${freed_human}${NC}\")"
     },
     {
       "file": "bin/installer.sh",
@@ -1223,8 +1218,8 @@
     },
     {
       "file": "bin/purge.sh",
-      "before": "            summary_line=\"Would free approximately: ${GREEN}${freed_size_human}${NC}\"",
-      "after": "            summary_line=\"预计可释放：${GREEN}${freed_size_human}${NC}\""
+      "before": "            summary_line=\"Would free approximately: $(colorize_human_size \"$freed_size_human\")\"",
+      "after": "            summary_line=\"预计可释放：$(colorize_human_size \"$freed_size_human\")\""
     },
     {
       "file": "bin/purge.sh",
@@ -1238,8 +1233,8 @@
     },
     {
       "file": "bin/purge.sh",
-      "before": "        local summary_line=\"Estimated space freed: ${GREEN}${freed_size_human}${NC}\"",
-      "after": "        local summary_line=\"预计释放空间：${GREEN}${freed_size_human}${NC}\""
+      "before": "        local summary_line=\"Estimated space freed: $(colorize_human_size \"$freed_size_human\")\"",
+      "after": "        local summary_line=\"预计释放空间：$(colorize_human_size \"$freed_size_human\")\""
     },
     {
       "file": "bin/purge.sh",
@@ -2243,36 +2238,6 @@
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | Space Select | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | Esc Clear | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | 空格选择 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | Esc 清除 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | Space Select | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓← | 空格选择 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | Esc Clear | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | Esc 清除 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del %d | T Top %d | Esc Clear | Q/Ctrl+C Quit%s\\n\", colorGray, selectCount, largeFileCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 %d | T 顶部 %d | Esc 清除 | Q/Ctrl+C 退出%s\\n\", colorGray, selectCount, largeFileCount, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Space Select | Enter | / Filter | R Refresh | O Open | P Preview | F File | ⌫ Del | T Top %d | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, largeFileCount, colorReset)",
-      "after": "\t\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 空格选择 | 回车 | / 筛选 | R 刷新 | O 打开 | P 预览 | F 文件 | ⌫ 删除 | T 顶部 %d | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, largeFileCount, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
       "before": "\t\t\t\tfmt.Fprintln(&b, \"  Empty directory\")",
       "after": "\t\t\t\tfmt.Fprintln(&b, \"  空目录\")"
     },
@@ -2293,8 +2258,108 @@
     },
     {
       "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\tsuffixWidth = displayWidth(\"  |  Total: \") + displayWidth(totalLabel)",
+      "after": "\t\t\t\tsuffixWidth = displayWidth(\"  |  总计: \") + displayWidth(totalLabel)"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"/ Edit\", 4},",
+      "after": "\t\t\t\t{\"/ 编辑\", 4},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Ctrl+C Quit\", 1},",
+      "after": "\t\t\t\t{\"Ctrl+C 退出\", 1},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Enter Apply\", 0},",
+      "after": "\t\t\t\t{\"回车应用\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Enter\", 5},",
+      "after": "\t\t\t\t{\"回车\", 5},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Esc Back\", 0},",
+      "after": "\t\t\t\t{\"Esc 返回\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Esc Clear filter\", 0},",
+      "after": "\t\t\t\t{\"Esc 清除筛选\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Esc Clear\", 0},",
+      "after": "\t\t\t\t{\"Esc 清除\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"F File\", 1},",
+      "after": "\t\t\t\t{\"F 文件\", 1},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"O Open\", 3},",
+      "after": "\t\t\t\t{\"O 打开\", 3},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"P Preview\", 2},",
+      "after": "\t\t\t\t{\"P 预览\", 2},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Q Quit\", 0},",
+      "after": "\t\t\t\t{\"Q 退出\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Q/Ctrl+C Quit\", 0},",
+      "after": "\t\t\t\t{\"Q/Ctrl+C 退出\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"R Refresh\", 4},",
+      "after": "\t\t\t\t{\"R 刷新\", 4},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Space Select\", 0},",
+      "after": "\t\t\t\t{\"空格选择\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"Type to filter\", 2},",
+      "after": "\t\t\t\t{\"输入以筛选\", 2},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t\t{\"⌫ Del\", 0},",
+      "after": "\t\t\t\t{\"⌫ 删除\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tdelLabel = fmt.Sprintf(\"⌫ Del %d\", selectCount)",
+      "after": "\t\t\tdelLabel = fmt.Sprintf(\"⌫ 删除 %d\", selectCount)"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tescLabel = \"Esc Clear\"",
+      "after": "\t\t\tescLabel = \"Esc 清除\""
+    },
+    {
+      "file": "cmd/analyze/view.go",
       "before": "\t\t\tfmt.Fprintf(&b, \"  %sFilter:%s %s%s  %s(%d matches)%s\\n\\n\",",
       "after": "\t\t\tfmt.Fprintf(&b, \"  %s筛选：%s %s%s  %s(%d 个匹配)%s\\n\\n\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tfmt.Fprintf(&b, \"  %s|%s  Total: %s\", colorGray, colorReset, totalLabel)",
+      "after": "\t\t\tfmt.Fprintf(&b, \"  %s|%s  总计: %s\", colorGray, colorReset, totalLabel)"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2338,28 +2403,13 @@
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\t\tfmt.Fprintf(&b, \"%sType to filter  |  Enter Apply  |  Esc Clear  |  Ctrl+C Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\t\tfmt.Fprintf(&b, \"%s输入以筛选  |  回车应用  |  Esc 清除  |  Ctrl+C 退出%s\\n\", colorGray, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\tfmt.Fprintf(&b, \"%s↑↓← | Space Select | / Edit | Esc Clear filter | O Open | P Preview | F File | ⌫ Del | Q Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\t\tfmt.Fprintf(&b, \"%s↑↓← | 空格选择 | / 编辑 | Esc 清除筛选 | O 打开 | P 预览 | F 文件 | ⌫ 删除 | Q 退出%s\\n\", colorGray, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Enter | R Refresh | O Open | P Preview | F File | Esc Back | Q/Ctrl+C Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 回车 | R 刷新 | O 打开 | P 预览 | F 文件 | Esc 返回 | Q/Ctrl+C 退出%s\\n\", colorGray, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
-      "before": "\t\t\tfmt.Fprintf(&b, \"%s↑↓→ | Enter | R Refresh | O Open | P Preview | F File | Esc/Q Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\t\tfmt.Fprintf(&b, \"%s↑↓→ | 回车 | R 刷新 | O 打开 | P 预览 | F 文件 | Esc/Q 退出%s\\n\", colorGray, colorReset)"
-    },
-    {
-      "file": "cmd/analyze/view.go",
       "before": "\t\t\tfreeLabel = fmt.Sprintf(\"  %s(%s free)%s\", colorGray, humanizeBytes(m.diskFree), colorReset)",
       "after": "\t\t\tfreeLabel = fmt.Sprintf(\"  %s（%s 可用）%s\", colorGray, humanizeBytes(m.diskFree), colorReset)"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\tif avail := m.width - displayWidth(\"Analyze Disk  \") - suffixWidth; avail >= 12 {",
+      "after": "\t\t\tif avail := m.width - displayWidth(\"分析磁盘  \") - suffixWidth; avail >= 12 {"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2368,8 +2418,118 @@
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\tfmt.Fprintf(&b, \"%sAnalyze Disk%s  %s%s%s\", colorPurpleBold, colorReset, colorGray, displayPath(m.path), colorReset)",
-      "after": "\t\tfmt.Fprintf(&b, \"%s分析磁盘%s  %s%s%s\", colorPurpleBold, colorReset, colorGray, displayPath(m.path), colorReset)"
+      "before": "\t\t\t{\"/ Edit\", 5},",
+      "after": "\t\t\t{\"/ 编辑\", 5},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"/ Filter\", 5},",
+      "after": "\t\t\t{\"/ 筛选\", 5},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Ctrl+C Quit\", 1},",
+      "after": "\t\t\t{\"Ctrl+C 退出\", 1},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Enter Apply\", 0},",
+      "after": "\t\t\t{\"回车应用\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Enter\", 4},",
+      "after": "\t\t\t{\"回车\", 4},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Enter\", 5},",
+      "after": "\t\t\t{\"回车\", 5},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Esc Clear filter\", 0},",
+      "after": "\t\t\t{\"Esc 清除筛选\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Esc Clear\", 0},",
+      "after": "\t\t\t{\"Esc 清除\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Esc/Q Quit\", 0},",
+      "after": "\t\t\t{\"Esc/Q 退出\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"F File\", 1},",
+      "after": "\t\t\t{\"F 文件\", 1},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"O Open\", 3},",
+      "after": "\t\t\t{\"O 打开\", 3},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"P Preview\", 2},",
+      "after": "\t\t\t{\"P 预览\", 2},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Q Quit\", 0},",
+      "after": "\t\t\t{\"Q 退出\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Q/Ctrl+C Quit\", 0},",
+      "after": "\t\t\t{\"Q/Ctrl+C 退出\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"R Refresh\", 4},",
+      "after": "\t\t\t{\"R 刷新\", 4},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Space Select\", 0},",
+      "after": "\t\t\t{\"空格选择\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"Type to filter\", 2},",
+      "after": "\t\t\t{\"输入以筛选\", 2},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t\t{\"⌫ Del\", 0},",
+      "after": "\t\t\t{\"⌫ 删除\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\tdelLabel := \"⌫ Del\"",
+      "after": "\t\tdelLabel := \"⌫ 删除\""
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\tdelLabel = fmt.Sprintf(\"⌫ Del %d\", selectCount)",
+      "after": "\t\tdelLabel = fmt.Sprintf(\"⌫ 删除 %d\", selectCount)"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\tescLabel := \"Esc Back\"",
+      "after": "\t\tescLabel := \"Esc 返回\""
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\tescLabel = \"Esc Clear\"",
+      "after": "\t\tescLabel = \"Esc 清除\""
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\tfmt.Fprintf(&b, \"%sAnalyze Disk%s  %s%s%s\", colorPurpleBold, colorReset, colorGray, shownPath, colorReset)",
+      "after": "\t\tfmt.Fprintf(&b, \"%s分析磁盘%s  %s%s%s\", colorPurpleBold, colorReset, colorGray, shownPath, colorReset)"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2378,18 +2538,63 @@
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\tfmt.Fprintf(&b, \"%sType to filter  |  Enter Apply  |  Esc Clear  |  Ctrl+C Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\tfmt.Fprintf(&b, \"%s输入以筛选  |  回车应用  |  Esc 清除  |  Ctrl+C 退出%s\\n\", colorGray, colorReset)"
+      "before": "\t\tfooterHint{\"Q/Ctrl+C Quit\", 0},",
+      "after": "\t\tfooterHint{\"Q/Ctrl+C 退出\", 0},"
     },
     {
       "file": "cmd/analyze/view.go",
-      "before": "\t\tfmt.Fprintf(&b, \"%s↑↓←→ | Enter | Space Select | / Edit | Esc Clear filter | O Open | P Preview | F File | ⌫ Del | Q Quit%s\\n\", colorGray, colorReset)",
-      "after": "\t\tfmt.Fprintf(&b, \"%s↑↓←→ | 回车 | 空格选择 | / 编辑 | Esc 清除筛选 | O 打开 | P 预览 | F 文件 | ⌫ 删除 | Q 退出%s\\n\", colorGray, colorReset)"
+      "before": "\t\thints = append(hints, footerHint{fmt.Sprintf(\"T Top %d\", largeFileCount), 0})",
+      "after": "\t\thints = append(hints, footerHint{fmt.Sprintf(\"T 顶部 %d\", largeFileCount), 0})"
     },
     {
       "file": "cmd/analyze/view.go",
       "before": "\t\tstatusLine := fmt.Sprintf(\"%s%s%s%s Scanning%s: %s%s files%s, %s%s dirs%s, %s%s%s\",",
       "after": "\t\tstatusLine := fmt.Sprintf(\"%s%s%s%s 正在扫描%s：%s%s 个文件%s，%s%s 个目录%s，%s%s%s\","
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"/ Filter\", 6},",
+      "after": "\t\t{\"/ 筛选\", 6},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"Enter\", 5},",
+      "after": "\t\t{\"回车\", 5},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"F File\", 1},",
+      "after": "\t\t{\"F 文件\", 1},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"O Open\", 3},",
+      "after": "\t\t{\"O 打开\", 3},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"P Preview\", 2},",
+      "after": "\t\t{\"P 预览\", 2},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"R Refresh\", 4},",
+      "after": "\t\t{\"R 刷新\", 4},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\t\t{\"Space Select\", 0},",
+      "after": "\t\t{\"空格选择\", 0},"
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\tdelLabel := \"⌫ Del\"",
+      "after": "\tdelLabel := \"⌫ 删除\""
+    },
+    {
+      "file": "cmd/analyze/view.go",
+      "before": "\tescLabel := \"Esc Back\"",
+      "after": "\tescLabel := \"Esc 返回\""
     },
     {
       "file": "cmd/status/diagnosis.go",
@@ -4368,6 +4573,16 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "                \"Rustup downloads cache\" \\",
+      "after": "                \"Rustup 下载缓存\" \\"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "                \"Rustup downloads cache\" || rustup_clean_rc=$?",
+      "after": "                \"Rustup 下载缓存\" || rustup_clean_rc=$?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "                echo -e \"  ${GRAY}${ICON_WARNING}${NC} ${display_name} · skipped (metadata unavailable)\"",
       "after": "                echo -e \"  ${GRAY}${ICON_WARNING}${NC} ${display_name} · 已跳过（元数据不可用）\""
     },
@@ -4928,6 +5143,16 @@
     },
     {
       "file": "lib/clean/dev.sh",
+      "before": "        \"TypeScript cache\" \\",
+      "after": "        \"TypeScript 缓存\" \\"
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        \"TypeScript cache\" || ts_rc=$?",
+      "after": "        \"TypeScript 缓存\" || ts_rc=$?"
+    },
+    {
+      "file": "lib/clean/dev.sh",
       "before": "        \"Xcode Interface Builder cache\" \\",
       "after": "        \"Xcode Interface Builder 缓存\" \\"
     },
@@ -4943,8 +5168,8 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "        COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache \"pnpm cache\" \"$store_path\" \\",
-      "after": "        COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache \"pnpm 缓存\" \"$store_path\" \\"
+      "before": "        COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache \"pnpm cache\" \"$store_path\" run_with_timeout \"$MOLE_TIMEOUT_PKG_CLEANUP_SEC\" env COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \"$pnpm_bin\" store prune || return $?",
+      "after": "        COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache \"pnpm 缓存\" \"$store_path\" run_with_timeout \"$MOLE_TIMEOUT_PKG_CLEANUP_SEC\" env COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \"$pnpm_bin\" store prune || return $?"
     },
     {
       "file": "lib/clean/dev.sh",
@@ -4975,11 +5200,6 @@
       "file": "lib/clean/dev.sh",
       "before": "        clean_tool_cache \"bun cache\" \"$bun_cache_path\" \\",
       "after": "        clean_tool_cache \"bun 缓存\" \"$bun_cache_path\" \\"
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        echo -e \"  ${GRAY}${ICON_REVIEW}${NC} Orphaned simulator runtime · ${platform} ${version}${build_note}${size_note} · no devices · remove with ${GRAY}xcrun simctl runtime delete ${id}${NC}\"",
-      "after": "        echo -e \"  ${GRAY}${ICON_REVIEW}${NC} 残留的模拟器运行时 · ${platform} ${version}${build_note}${size_note} · 无设备使用 · 可用 ${GRAY}xcrun simctl runtime delete ${id}${NC} 移除\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5105,6 +5325,11 @@
       "file": "lib/clean/dev.sh",
       "before": "        mole_report_guard_stop \"bun cache\" mole_defer_cleanup_family \"bun\"",
       "after": "        mole_report_guard_stop \"bun 缓存\" mole_defer_cleanup_family \"bun\""
+    },
+    {
+      "file": "lib/clean/dev.sh",
+      "before": "        printf '  %s%s%s Orphaned simulator runtime · %s %s%s%s · no devices · remove with %s%s%s\\n' \"$GRAY\" \"$ICON_REVIEW\" \"$NC\" \"$platform\" \"$version\" \"$build_note\" \"$size_note\" \"$GRAY\" \"$command_hint\" \"$NC\"",
+      "after": "        printf '  %s%s%s 残留的模拟器运行时 · %s %s%s%s · 无设备使用 · 可用 %s%s%s 移除\\n' \"$GRAY\" \"$ICON_REVIEW\" \"$NC\" \"$platform\" \"$version\" \"$build_note\" \"$size_note\" \"$GRAY\" \"$command_hint\" \"$NC\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5278,11 +5503,6 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "    safe_clean \"${rustup_home}/downloads\"/* \"Rustup downloads cache\"",
-      "after": "    safe_clean \"${rustup_home}/downloads\"/* \"Rustup 下载缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
       "before": "    safe_clean ~/.android/build-cache/* \"Android build cache\"",
       "after": "    safe_clean ~/.android/build-cache/* \"Android 构建缓存\""
     },
@@ -5375,11 +5595,6 @@
       "file": "lib/clean/dev.sh",
       "before": "    safe_clean ~/.cache/terraform/* \"Terraform cache\"",
       "after": "    safe_clean ~/.cache/terraform/* \"Terraform 缓存\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "    safe_clean ~/.cache/typescript/* \"TypeScript cache\"",
-      "after": "    safe_clean ~/.cache/typescript/* \"TypeScript 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5783,8 +5998,8 @@
     },
     {
       "file": "lib/clean/project.sh",
-      "before": "                echo -e \"${GREEN}${ICON_SUCCESS}${NC} [DRY RUN] $display_item_path${NC}, ${GREEN}$size_human${NC}\"",
-      "after": "                echo -e \"${GREEN}${ICON_SUCCESS}${NC} [预览] $display_item_path${NC}，${GREEN}$size_human${NC}\""
+      "before": "                echo -e \"${GREEN}${ICON_SUCCESS}${NC} [DRY RUN] $display_item_path${NC}, $(colorize_human_size \"$size_human\")\"",
+      "after": "                echo -e \"${GREEN}${ICON_SUCCESS}${NC} [预览] $display_item_path${NC}，$(colorize_human_size \"$size_human\")\""
     },
     {
       "file": "lib/clean/project.sh",
@@ -7123,6 +7338,11 @@
     },
     {
       "file": "lib/clean/user.sh",
+      "before": "        _report_large_or_stop \"pnpm store\" \"$pnpm_store\" \"\" stores || return $?",
+      "after": "        _report_large_or_stop \"pnpm 存储\" \"$pnpm_store\" \"\" stores || return $?"
+    },
+    {
+      "file": "lib/clean/user.sh",
       "before": "        echo \"Check that it is still mounted with diskutil info -plist \\\"$resolved\\\", then retry\" >&2",
       "after": "        echo \"请用 diskutil info -plist \\\"$resolved\\\" 确认该卷仍已挂载，然后重试\" >&2"
     },
@@ -7580,11 +7800,6 @@
       "file": "lib/clean/user.sh",
       "before": "    _report_large_or_stop \"macOS updates cache\" \"$HOME/Library/Updates\" || return $?",
       "after": "    _report_large_or_stop \"macOS 更新缓存\" \"$HOME/Library/Updates\" || return $?"
-    },
-    {
-      "file": "lib/clean/user.sh",
-      "before": "    _report_large_or_stop \"pnpm store\" \"$HOME/Library/pnpm/store\" \"\" stores || return $?",
-      "after": "    _report_large_or_stop \"pnpm 存储\" \"$HOME/Library/pnpm/store\" \"\" stores || return $?"
     },
     {
       "file": "lib/clean/user.sh",
@@ -8533,8 +8748,8 @@
     },
     {
       "file": "lib/core/help.sh",
-      "before": "    echo \"  --with-data       Start with personal data selected; press D to keep any\"",
-      "after": "    echo \"  --with-data       开始时预选个人数据；按 D 可选择保留\""
+      "before": "    echo \"  --with-data       Start with all personal data selected; press D to keep any\"",
+      "after": "    echo \"  --with-data       开始时预选全部个人数据；按 D 可选择保留\""
     },
     {
       "file": "lib/core/help.sh",
@@ -9433,8 +9648,8 @@
     },
     {
       "file": "lib/manage/whitelist.sh",
-      "before": "    echo \"Finder metadata, .DS_Store|$FINDER_METADATA_SENTINEL|system_cache\"",
-      "after": "    echo \"Finder 元数据、.DS_Store|$FINDER_METADATA_SENTINEL|system_cache\""
+      "before": "    echo \"Finder metadata|$FINDER_METADATA_SENTINEL|system_cache\"",
+      "after": "    echo \"Finder 元数据|$FINDER_METADATA_SENTINEL|system_cache\""
     },
     {
       "file": "lib/manage/whitelist.sh",
