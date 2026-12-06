@@ -2259,7 +2259,7 @@
     {
       "file": "cmd/analyze/view.go",
       "before": "\t\t\t\tsuffixWidth = displayWidth(\"  |  Total: \") + displayWidth(totalLabel)",
-      "after": "\t\t\t\tsuffixWidth = displayWidth(\"  |  总计: \") + displayWidth(totalLabel)"
+      "after": "\t\t\t\tsuffixWidth = displayWidth(\"  |  总计：\") + displayWidth(totalLabel)"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2359,7 +2359,7 @@
     {
       "file": "cmd/analyze/view.go",
       "before": "\t\t\tfmt.Fprintf(&b, \"  %s|%s  Total: %s\", colorGray, colorReset, totalLabel)",
-      "after": "\t\t\tfmt.Fprintf(&b, \"  %s|%s  总计: %s\", colorGray, colorReset, totalLabel)"
+      "after": "\t\t\tfmt.Fprintf(&b, \"  %s|%s  总计：%s\", colorGray, colorReset, totalLabel)"
     },
     {
       "file": "cmd/analyze/view.go",
