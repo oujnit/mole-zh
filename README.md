@@ -50,7 +50,7 @@ mole-zh uninstall       # 仅卸载汉化插件，恢复对应官方文件
 
 支持官方脚本安装和 Homebrew 安装，适配 Mole V1 系列稳定版。V2、非稳定版和无法识别的安装不会应用汉化。Mole 目前没有原生插件接口，本插件通过修改已安装文件实现汉化。
 
-- V1.75.0 是当前翻译规则的基线（首版基线为 V1.55.0）。状态中的“未匹配旧规则”能指出原文变化；仓库已配置 GitHub Actions 每日自动检测上游新稳定版与文案变动并创建追更提醒。
+- V1.76.0 是当前翻译规则的基线（首版基线为 V1.55.0）。状态中的“未匹配旧规则”能指出原文变化；仓库已配置 GitHub Actions 每日自动检测上游新稳定版与文案变动并创建追更提醒。
 - 插件在完成更新或版本切换后会自动清理过期的旧版本备份与临时构建源码目录，仅保留当前生效版本的还原备份；执行 `mole-zh uninstall` 时会一并清空备份目录。
 - 通过 Homebrew 使用时，`brew info mole` 或 `brew upgrade mole` 提示 `shadowed by commands in ~/.local/share/mole-zh/bin` 属于插件入口前置 PATH 的正常现象，如需隐藏该提示可在 Shell 配置中加入 `export HOMEBREW_NO_PATH_SHADOW_CHECK=1`。
 - Homebrew 或官方安装脚本会覆盖已汉化文件。插件入口会在下次启动时重新应用；若目录不可写且没有已缓存的管理员授权，请运行 `mole-zh apply`。
