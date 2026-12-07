@@ -16,8 +16,17 @@ permissions:
 jobs:
   check-upstream:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Answer GitHub authentication challenges for public fetches
+        run: |
+          git config --global --add credential.https://github.com.helper ''
+          git config --global --add credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
 
       - uses: actions/setup-go@v5
         with:

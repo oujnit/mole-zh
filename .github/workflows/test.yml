@@ -2,11 +2,22 @@ name: Test
 on:
   push:
   pull_request:
+# Public github.com clones are anonymous until GitHub asks for auth. The
+# checkout credential must not be attached up front: a rejected cross-repo
+# Authorization header is not retried.
+env:
+  GH_TOKEN: ${{ github.token }}
 jobs:
   test:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Answer GitHub authentication challenges for public fetches
+        run: |
+          git config --global --add credential.https://github.com.helper ''
+          git config --global --add credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
       - uses: actions/setup-go@v5
         with:
           go-version: '1.27'
@@ -20,6 +31,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Answer GitHub authentication challenges for public fetches
+        run: |
+          git config --global --add credential.https://github.com.helper ''
+          git config --global --add credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
       - uses: actions/setup-go@v5
         with:
           go-version: '1.27'
