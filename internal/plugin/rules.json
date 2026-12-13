@@ -1,5 +1,5 @@
 {
-  "base": "V1.76.0",
+  "base": "V1.77.0",
   "rules": [
     {
       "file": "bin/analyze.sh",
@@ -1683,13 +1683,13 @@
     },
     {
       "file": "bin/uninstall.sh",
-      "before": "            echo \"No apps selected\"",
-      "after": "            echo \"未选择任何应用\""
+      "before": "            [[ \"$MOLE_UNINSTALL_NAME_AMBIGUOUS\" == true ]] || echo \"No matching applications found.\"",
+      "after": "            [[ \"$MOLE_UNINSTALL_NAME_AMBIGUOUS\" == true ]] || echo \"未找到匹配的应用。\""
     },
     {
       "file": "bin/uninstall.sh",
-      "before": "            echo \"No matching applications found.\"",
-      "after": "            echo \"未找到匹配的应用。\""
+      "before": "            echo \"No apps selected\"",
+      "after": "            echo \"未选择任何应用\""
     },
     {
       "file": "bin/uninstall.sh",
@@ -1698,23 +1698,28 @@
     },
     {
       "file": "bin/uninstall.sh",
-      "before": "            echo -e \"${YELLOW}Warning:${NC} No application found matching '$search_term'\"",
-      "after": "            echo -e \"${YELLOW}警告：${NC} 未找到匹配 '$search_term' 的应用\""
-    },
-    {
-      "file": "bin/uninstall.sh",
-      "before": "            printf \"%d. %-*s  %*s  |  Last: %s\\n\" \"$index\" \"$printf_name_width\" \"$name_cell\" \"$max_size_width\" \"$size_cell\" \"$last_cell\"",
-      "after": "            printf \"%d. %-*s  %*s  |  最近使用: %s\\n\" \"$index\" \"$printf_name_width\" \"$name_cell\" \"$max_size_width\" \"$size_cell\" \"$last_cell\""
-    },
-    {
-      "file": "bin/uninstall.sh",
       "before": "            printf \"\\r${GRAY}Press Enter to return to the app list, press q to exit (%d)${NC} \" \"$_countdown\"",
       "after": "            printf \"\\r${GRAY}按回车返回应用列表，按 q 退出 (%d)${NC} \" \"$_countdown\""
     },
     {
       "file": "bin/uninstall.sh",
+      "before": "            printf '%b %s\\n' \"${YELLOW}Warning:${NC}\" \"No application found matching '$search_term'\"",
+      "after": "            printf '%b %s\\n' \"${YELLOW}警告：${NC}\" \"未找到匹配 '$search_term' 的应用\""
+    },
+    {
+      "file": "bin/uninstall.sh",
       "before": "            update_scan_status \"Scanning applications...\" \"$app_count\" \"$total_apps\"",
       "after": "            update_scan_status \"正在扫描应用...\" \"$app_count\" \"$total_apps\""
+    },
+    {
+      "file": "bin/uninstall.sh",
+      "before": "        _uninstall_print_selected_summary \"Matched ${selection_count} app(s):\"",
+      "after": "        _uninstall_print_selected_summary \"匹配到 ${selection_count} 个应用：\""
+    },
+    {
+      "file": "bin/uninstall.sh",
+      "before": "        _uninstall_print_selected_summary \"Selected ${selection_count} apps:\"",
+      "after": "        _uninstall_print_selected_summary \"已选择 ${selection_count} 个应用：\""
     },
     {
       "file": "bin/uninstall.sh",
@@ -1733,16 +1738,6 @@
     },
     {
       "file": "bin/uninstall.sh",
-      "before": "        echo -e \"${BLUE}${ICON_CONFIRM}${NC} Matched ${selection_count} app(s):\"",
-      "after": "        echo -e \"${BLUE}${ICON_CONFIRM}${NC} 匹配到 ${selection_count} 个应用：\""
-    },
-    {
-      "file": "bin/uninstall.sh",
-      "before": "        echo -e \"${BLUE}${ICON_CONFIRM}${NC} Selected ${selection_count} apps:\"",
-      "after": "        echo -e \"${BLUE}${ICON_CONFIRM}${NC} 已选择 ${selection_count} 个应用：\""
-    },
-    {
-      "file": "bin/uninstall.sh",
       "before": "        echo -e \"${YELLOW}${ICON_DRY_RUN} DRY RUN MODE${NC}, No app files or settings will be modified\"",
       "after": "        echo -e \"${YELLOW}${ICON_DRY_RUN} 预览模式${NC}，不会修改任何应用文件或设置\""
     },
@@ -1755,6 +1750,11 @@
       "file": "bin/uninstall.sh",
       "before": "        log_warning \"No applications found for uninstallation\"",
       "after": "        log_warning \"未找到可卸载的应用\""
+    },
+    {
+      "file": "bin/uninstall.sh",
+      "before": "        printf \"%*d. %-*s  %*s  |  Last: %s\\n\" \"$index_width\" \"$((i + 1))\" \"$printf_name_width\" \"$name_cell\" \"$max_size_width\" \"$size_cell\" \"$last_cell\"",
+      "after": "        printf \"%*d. %-*s  %*s  |  最近使用: %s\\n\" \"$index_width\" \"$((i + 1))\" \"$printf_name_width\" \"$name_cell\" \"$max_size_width\" \"$size_cell\" \"$last_cell\""
     },
     {
       "file": "bin/uninstall.sh",
@@ -1773,8 +1773,8 @@
     },
     {
       "file": "bin/uninstall.sh",
-      "before": "    printf '\\n%d application(s)  |  Remove with: mo uninstall <UNINSTALL NAME>\\n\\n' \"$total\"",
-      "after": "    printf '\\n共 %d 个应用  |  卸载命令：mo uninstall <卸载名称>\\n\\n' \"$total\""
+      "before": "    printf '\\n%d application(s)  |  Remove with: mo uninstall <UNINSTALL NAME>\\n' \"$total\"",
+      "after": "    printf '\\n共 %d 个应用  |  卸载命令：mo uninstall <卸载名称>\\n' \"$total\""
     },
     {
       "file": "bin/uninstall.sh",
@@ -1918,8 +1918,8 @@
     },
     {
       "file": "cmd/analyze/json.go",
-      "before": "\t\tfmt.Fprintf(os.Stderr, \"failed to encode JSON: %v\\n\", err)",
-      "after": "\t\tfmt.Fprintf(os.Stderr, \"JSON 编码失败：%v\\n\", err)"
+      "before": "\t\t\treturn fmt.Errorf(\"failed to encode JSON: %w\", err)",
+      "after": "\t\t\treturn fmt.Errorf(\"JSON 编码失败：%w\", err)"
     },
     {
       "file": "cmd/analyze/json.go",
@@ -2168,6 +2168,11 @@
     },
     {
       "file": "cmd/analyze/update.go",
+      "before": "\t\tm.liveScanStatus = fmt.Sprintf(\"Scanning %s...\", displayPath(m.path))",
+      "after": "\t\tm.liveScanStatus = fmt.Sprintf(\"正在扫描 %s…\", displayPath(m.path))"
+    },
+    {
+      "file": "cmd/analyze/update.go",
       "before": "\t\tm.status = \"Ready\"",
       "after": "\t\tm.status = \"就绪\""
     },
@@ -2193,13 +2198,13 @@
     },
     {
       "file": "cmd/analyze/update.go",
-      "before": "\tm.status = fmt.Sprintf(\"File: %s, %s\", selected.Name, humanizeBytes(selected.Size))",
-      "after": "\tm.status = fmt.Sprintf(\"文件：%s，%s\", selected.Name, humanizeBytes(selected.Size))"
+      "before": "\tm.scanErr = fmt.Sprintf(\"Scan failed: %v\", err)",
+      "after": "\tm.scanErr = fmt.Sprintf(\"扫描失败：%v\", err)"
     },
     {
       "file": "cmd/analyze/update.go",
-      "before": "\tm.status = fmt.Sprintf(\"Scanning %s...\", displayPath(m.path))",
-      "after": "\tm.status = fmt.Sprintf(\"正在扫描 %s…\", displayPath(m.path))"
+      "before": "\tm.status = fmt.Sprintf(\"File: %s, %s\", selected.Name, humanizeBytes(selected.Size))",
+      "after": "\tm.status = fmt.Sprintf(\"文件：%s，%s\", selected.Name, humanizeBytes(selected.Size))"
     },
     {
       "file": "cmd/analyze/view.go",
@@ -2723,11 +2728,6 @@
     },
     {
       "file": "cmd/status/view.go",
-      "before": "\t\t\t\t\"Input\",",
-      "after": "\t\t\t\t\"输入\","
-    },
-    {
-      "file": "cmd/status/view.go",
       "before": "\t\t\t\tdiskLabel(prefix, index, len(list))+\" \"+dangerStyle.Render(\"FAIL\"))",
       "after": "\t\t\t\tdiskLabel(prefix, index, len(list))+\" \"+dangerStyle.Render(\"故障\"))"
     },
@@ -2735,11 +2735,6 @@
       "file": "cmd/status/view.go",
       "before": "\t\t\t\tfailingLabels = append(failingLabels, dangerStyle.Render(\"Failing\"))",
       "after": "\t\t\t\tfailingLabels = append(failingLabels, dangerStyle.Render(\"故障\"))"
-    },
-    {
-      "file": "cmd/status/view.go",
-      "before": "\t\t\t\tfmt.Sprintf(\"%.0fW max\", thermal.AdapterPower),",
-      "after": "\t\t\t\tfmt.Sprintf(\"%.0fW 最大\", thermal.AdapterPower),"
     },
     {
       "file": "cmd/status/view.go",
@@ -3073,13 +3068,13 @@
     },
     {
       "file": "cmd/status/view.go",
-      "before": "\treturn fmt.Sprintf(\"%-6s %s  %s used, %s free\", label, bar, used, humanBytesShort(free))",
-      "after": "\treturn fmt.Sprintf(\"%-6s %s  %s 已用，%s 可用\", label, bar, used, humanBytesShort(free))"
+      "before": "\treturn fmt.Sprintf(\"%-6s %s · Avail %s\", label, value, humanBytesCompact(available))",
+      "after": "\treturn fmt.Sprintf(\"%-6s %s · 可用 %s\", label, value, humanBytesCompact(available))"
     },
     {
       "file": "cmd/status/view.go",
-      "before": "\treturn fmt.Sprintf(\"%-6s %s · Avail %s\", label, value, humanBytesCompact(available))",
-      "after": "\treturn fmt.Sprintf(\"%-6s %s · 可用 %s\", label, value, humanBytesCompact(available))"
+      "before": "\treturn fmt.Sprintf(\"%s used, %s free\", used, humanBytesShort(free))",
+      "after": "\treturn fmt.Sprintf(\"%s 已用，%s 可用\", used, humanBytesShort(free))"
     },
     {
       "file": "cmd/status/view.go",
@@ -3100,11 +3095,6 @@
       "file": "cmd/status/view.go",
       "before": "\ttitle := titleStyle.Render(\"Status\")",
       "after": "\ttitle := titleStyle.Render(\"状态\")"
-    },
-    {
-      "file": "cmd/status/view.go",
-      "before": "var statusKeyHints = []string{\"K Cat\", \"C Cores\", \"Esc/Q Quit\"}",
-      "after": "var statusKeyHints = []string{\"K 逗猫\", \"C 核心\", \"Esc/Q 退出\"}"
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -3610,11 +3600,6 @@
       "file": "lib/clean/app_caches.sh",
       "before": "    safe_clean ~/.viminfo.tmp \"Vim temporary files\"",
       "after": "    safe_clean ~/.viminfo.tmp \"Vim 临时文件\""
-    },
-    {
-      "file": "lib/clean/app_caches.sh",
-      "before": "    safe_clean ~/.wget-hsts \"wget HSTS cache\"",
-      "after": "    safe_clean ~/.wget-hsts \"wget HSTS 缓存\""
     },
     {
       "file": "lib/clean/app_caches.sh",
@@ -8393,6 +8378,16 @@
     },
     {
       "file": "lib/core/common.sh",
+      "before": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} Already on latest version, ${installed_version:-$current_version}\"",
+      "after": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已是最新版本，${installed_version:-$current_version}\""
+    },
+    {
+      "file": "lib/core/common.sh",
+      "before": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} Updated to latest version, ${new_version:-$current_version}\"",
+      "after": "            echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已更新到最新版本，${new_version:-$current_version}\""
+    },
+    {
+      "file": "lib/core/common.sh",
       "before": "            printf 'brew upgrade mole exited with status %s\\n' \"$upgrade_status\" >&2",
       "after": "            printf 'brew upgrade mole 以状态 %s 退出\\n' \"$upgrade_status\" >&2"
     },
@@ -8408,18 +8403,8 @@
     },
     {
       "file": "lib/core/common.sh",
-      "before": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} Already on latest version, ${installed_version:-$current_version}\"",
-      "after": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已是最新版本，${installed_version:-$current_version}\""
-    },
-    {
-      "file": "lib/core/common.sh",
       "before": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} Repaired stale launcher, now pointing at the current Homebrew install\"",
       "after": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已修复过期启动器，现已指向当前 Homebrew 安装\""
-    },
-    {
-      "file": "lib/core/common.sh",
-      "before": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} Updated to latest version, ${new_version:-$current_version}\"",
-      "after": "        echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已更新到最新版本，${new_version:-$current_version}\""
     },
     {
       "file": "lib/core/common.sh",
@@ -9113,11 +9098,6 @@
     },
     {
       "file": "lib/manage/remove.sh",
-      "before": "            log_warning \"Could not read shell completion entries from $target\"",
-      "after": "            log_warning \"无法从 $target 读取 shell 补全条目\""
-    },
-    {
-      "file": "lib/manage/remove.sh",
       "before": "            log_warning \"Could not remove Fish completions: $fish_file\"",
       "after": "            log_warning \"无法移除 Fish 补全：$fish_file\""
     },
@@ -9808,8 +9788,8 @@
     },
     {
       "file": "lib/optimize/maintenance.sh",
-      "before": "                debug_file_action \"Removed corrupted preference\" \"$candidate\"",
-      "after": "                debug_file_action \"已移除损坏的偏好设置\" \"$candidate\""
+      "before": "        debug_file_action \"Removed corrupted preference\" \"$candidate\"",
+      "after": "        debug_file_action \"已移除损坏的偏好设置\" \"$candidate\""
     },
     {
       "file": "lib/optimize/tasks.sh",
@@ -9850,6 +9830,11 @@
       "file": "lib/optimize/tasks.sh",
       "before": "                echo -e \"  ${GRAY}-${NC} Shared file lists not readable (check directory permissions and Full Disk Access)\"",
       "after": "                echo -e \"  ${GRAY}-${NC} 共享文件列表不可读（请检查目录权限与完全磁盘访问权限）\""
+    },
+    {
+      "file": "lib/optimize/tasks.sh",
+      "before": "                echo -e \"  ${YELLOW}${ICON_WARNING}${NC} Failed to inspect Spotlight search rules\"",
+      "after": "                echo -e \"  ${YELLOW}${ICON_WARNING}${NC} 无法检查 Spotlight 搜索规则\""
     },
     {
       "file": "lib/optimize/tasks.sh",
@@ -9945,11 +9930,6 @@
       "file": "lib/optimize/tasks.sh",
       "before": "            echo -e \"  ${YELLOW}${ICON_WARNING}${NC} Failed to inspect Knowledge database size\"",
       "after": "            echo -e \"  ${YELLOW}${ICON_WARNING}${NC} 无法检查 Knowledge 数据库大小\""
-    },
-    {
-      "file": "lib/optimize/tasks.sh",
-      "before": "            echo -e \"  ${YELLOW}${ICON_WARNING}${NC} Failed to inspect Spotlight search rules\"",
-      "after": "            echo -e \"  ${YELLOW}${ICON_WARNING}${NC} 无法检查 Spotlight 搜索规则\""
     },
     {
       "file": "lib/optimize/tasks.sh",
