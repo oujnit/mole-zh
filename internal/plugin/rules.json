@@ -1,5 +1,5 @@
 {
-  "base": "V1.77.0",
+  "base": "V1.78.0",
   "rules": [
     {
       "file": "bin/analyze.sh",
@@ -515,6 +515,21 @@
       "file": "bin/clean.sh",
       "before": "    printf -v _MOLE_SAFE_CLEAN_LABEL 'Cleaning %s %d/%d' \"$description\" \"$index\" \"$total\"",
       "after": "    printf -v _MOLE_SAFE_CLEAN_LABEL '正在清理 %s %d/%d' \"$description\" \"$index\" \"$total\""
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "                if ensure_sudo_session \"System cleanup requires admin access\"; then",
+      "after": "                if ensure_sudo_session \"系统清理需要管理员权限\"; then"
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "                    echo -e \"${GREEN}${ICON_SUCCESS}${NC} Admin access granted\"",
+      "after": "                    echo -e \"${GREEN}${ICON_SUCCESS}${NC} 已授予管理员权限\""
+    },
+    {
+      "file": "bin/clean.sh",
+      "before": "                    echo -e \"${YELLOW}Authentication failed${NC}, continuing with user-level cleanup\"",
+      "after": "                    echo -e \"${YELLOW}身份验证失败${NC}，继续执行用户级清理\""
     },
     {
       "file": "bin/completion.sh",
@@ -4378,13 +4393,13 @@
     },
     {
       "file": "lib/clean/caches.sh",
-      "before": "                    clean_project_cache_target \"$cache_dir\" \"Flutter build cache (.dart_tool)\" || return $?",
-      "after": "                    clean_project_cache_target \"$cache_dir\" \"Flutter 构建缓存（.dart_tool）\" || return $?"
+      "before": "                _project_cache_queue_row \"Flutter build cache\" \"${cache_dir%/*}\" \"$cache_dir\"",
+      "after": "                _project_cache_queue_row \"Flutter 构建缓存\" \"${cache_dir%/*}\" \"$cache_dir\""
     },
     {
       "file": "lib/clean/caches.sh",
-      "before": "                    clean_project_cache_target \"${next_children[@]}\" \"Next.js build cache\" || return $?",
-      "after": "                    clean_project_cache_target \"${next_children[@]}\" \"Next.js 构建缓存\" || return $?"
+      "before": "                    _project_cache_queue_row \"Next.js build cache\" \"${cache_dir%/*}\" \"${next_children[@]}\"",
+      "after": "                    _project_cache_queue_row \"Next.js 构建缓存\" \"${cache_dir%/*}\" \"${next_children[@]}\""
     },
     {
       "file": "lib/clean/caches.sh",
@@ -4423,18 +4438,8 @@
     },
     {
       "file": "lib/clean/caches.sh",
-      "before": "            scan_noun=\"root scan\"",
-      "after": "            scan_noun=\"项根目录扫描\""
-    },
-    {
-      "file": "lib/clean/caches.sh",
       "before": "        MOLE_SPINNER_PREFIX=\"\" start_inline_spinner \"Requesting permissions...\"",
       "after": "        MOLE_SPINNER_PREFIX=\"\" start_inline_spinner \"正在请求权限...\""
-    },
-    {
-      "file": "lib/clean/caches.sh",
-      "before": "        echo -e \"  ${GRAY}${ICON_WARNING}${NC} Project caches · skipped ${failed_scan_count} slow/incomplete ${scan_noun}\"",
-      "after": "        echo -e \"  ${GRAY}${ICON_WARNING}${NC} 项目缓存 · 已跳过 ${failed_scan_count} 个缓慢/未完成的${scan_noun}\""
     },
     {
       "file": "lib/clean/caches.sh",
@@ -4463,13 +4468,13 @@
     },
     {
       "file": "lib/clean/caches.sh",
-      "before": "        local scan_noun=\"root scans\"",
-      "after": "        local scan_noun=\"项根目录扫描\""
+      "before": "        start_inline_spinner \"Searching project caches...\"",
+      "after": "        start_inline_spinner \"正在搜索项目缓存...\""
     },
     {
       "file": "lib/clean/caches.sh",
-      "before": "        start_inline_spinner \"Searching project caches...\"",
-      "after": "        start_inline_spinner \"正在搜索项目缓存...\""
+      "before": "                        _project_cache_queue_row \"Flutter build cache\" \"${cache_dir%/*}\" \"$build_dir\"",
+      "after": "                        _project_cache_queue_row \"Flutter 构建缓存\" \"${cache_dir%/*}\" \"$build_dir\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5313,13 +5318,8 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "        printf '  %s%s%s Orphaned simulator runtime · %s %s%s%s · no devices · remove with %s%s%s\\n' \"$GRAY\" \"$ICON_REVIEW\" \"$NC\" \"$platform\" \"$version\" \"$build_note\" \"$size_note\" \"$GRAY\" \"$command_hint\" \"$NC\"",
-      "after": "        printf '  %s%s%s 残留的模拟器运行时 · %s %s%s%s · 无设备使用 · 可用 %s%s%s 移除\\n' \"$GRAY\" \"$ICON_REVIEW\" \"$NC\" \"$platform\" \"$version\" \"$build_note\" \"$size_note\" \"$GRAY\" \"$command_hint\" \"$NC\""
-    },
-    {
-      "file": "lib/clean/dev.sh",
-      "before": "        safe_clean \"$corepack_home\"/* \"Corepack cache\"",
-      "after": "        safe_clean \"$corepack_home\"/* \"Corepack 缓存\""
+      "before": "        _dev_safe_clean_owner_absent_cache corepack_process_state \"Corepack\" \"$corepack_home\"/* \"Corepack cache\"",
+      "after": "        _dev_safe_clean_owner_absent_cache corepack_process_state \"Corepack\" \"$corepack_home\"/* \"Corepack 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5483,8 +5483,8 @@
     },
     {
       "file": "lib/clean/dev.sh",
-      "before": "    safe_clean \"$mise_cache_path\"/* \"mise cache\"",
-      "after": "    safe_clean \"$mise_cache_path\"/* \"mise 缓存\""
+      "before": "    _dev_safe_clean_owner_absent_cache mise_process_state \"mise\" \"$mise_cache_path\"/* \"mise cache\"",
+      "after": "    _dev_safe_clean_owner_absent_cache mise_process_state \"mise\" \"$mise_cache_path\"/* \"mise 缓存\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -5898,28 +5898,13 @@
     },
     {
       "file": "lib/clean/hints.sh",
-      "before": "                reason=\"Associated app not found\"",
-      "after": "                reason=\"关联应用未找到\""
-    },
-    {
-      "file": "lib/clean/hints.sh",
-      "before": "                reason=\"Missing app/helper target\"",
-      "after": "                reason=\"应用/助手目标缺失\""
-    },
-    {
-      "file": "lib/clean/hints.sh",
-      "before": "                reason=\"Program target is not executable\"",
-      "after": "                reason=\"程序目标不可执行\""
-    },
-    {
-      "file": "lib/clean/hints.sh",
       "before": "            echo -e \"  ${YELLOW}${ICON_WARNING}${NC} Build artifacts · scan skipped · ${GRAY}mo purge${NC}\"",
       "after": "            echo -e \"  ${YELLOW}${ICON_WARNING}${NC} 构建产物 · 扫描已跳过 · ${GRAY}mo purge${NC}\""
     },
     {
       "file": "lib/clean/hints.sh",
-      "before": "        echo -e \"  ${YELLOW}${ICON_WARNING}${NC} Stale login item · ${sources[$i]} · ${GRAY}${reasons[$i]}: ${targets[$i]} · review before removing${NC}\"",
-      "after": "        echo -e \"  ${YELLOW}${ICON_WARNING}${NC} 过期的登录项 · ${sources[$i]} · ${GRAY}${reasons[$i]}: ${targets[$i]} · 移除前请复核${NC}\""
+      "before": "        mole_review_row \"Stale login item\" \"${sources[$i]}\" \"\" \"${reasons[$i]}\" path",
+      "after": "        mole_review_row \"过期的登录项\" \"${sources[$i]}\" \"\" \"${reasons[$i]}\" path"
     },
     {
       "file": "lib/clean/hints.sh",
@@ -5950,6 +5935,11 @@
       "file": "lib/clean/hints.sh",
       "before": "    start_section_spinner \"Scanning project artifacts...\"",
       "after": "    start_section_spinner \"正在扫描项目构建产物…\""
+    },
+    {
+      "file": "lib/clean/hints.sh",
+      "before": "                reason=\"program missing\"",
+      "after": "                reason=\"程序缺失\""
     },
     {
       "file": "lib/clean/project.sh",
@@ -6355,11 +6345,6 @@
       "file": "lib/clean/system.sh",
       "before": "        echo -e \"  ${YELLOW}!${NC} Time Machine cleanup · skipped (configuration check timed out)\"",
       "after": "        echo -e \"  ${YELLOW}!${NC} Time Machine 清理 · 已跳过（配置检查超时）\""
-    },
-    {
-      "file": "lib/clean/system.sh",
-      "before": "        echo -e \"  ${YELLOW}${ICON_WARNING}${NC} ${label} · ${GRAY}timed out, cleanup may be partial${NC}\"",
-      "after": "        echo -e \"  ${YELLOW}${ICON_WARNING}${NC} ${label} · ${GRAY}超时，清理可能不完整${NC}\""
     },
     {
       "file": "lib/clean/system.sh",
@@ -7478,8 +7463,8 @@
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        mole_review_row \"AI agent worktrees\" \"$container\" \"$(bytes_to_human \"$((size_kb * 1024))\")\" \"$owner\"",
-      "after": "        mole_review_row \"AI 代理工作树\" \"$container\" \"$(bytes_to_human \"$((size_kb * 1024))\")\" \"$owner\""
+      "before": "        mole_review_row \"AI agent worktrees\" \"$container\" \"$(bytes_to_human \"$((size_kb * 1024))\")\" \"$owner\" path",
+      "after": "        mole_review_row \"AI 代理工作树\" \"$container\" \"$(bytes_to_human \"$((size_kb * 1024))\")\" \"$owner\" path"
     },
     {
       "file": "lib/clean/user.sh",
@@ -7503,38 +7488,38 @@
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/*/Application\\ Cache/* \"Helium app cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/*/Application\\ Cache/* \"Helium 应用缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/*/Application\\ Cache/* \"Helium app cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/*/Application\\ Cache/* \"Helium 应用缓存\""
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/*/GPUCache/* \"Helium GPU cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/*/GPUCache/* \"Helium GPU 缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/*/GPUCache/* \"Helium GPU cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/*/GPUCache/* \"Helium GPU 缓存\""
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/GrShaderCache/* \"Helium shader cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/GrShaderCache/* \"Helium 着色器缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/GrShaderCache/* \"Helium shader cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/GrShaderCache/* \"Helium 着色器缓存\""
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/GraphiteDawnCache/* \"Helium Dawn cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/GraphiteDawnCache/* \"Helium Dawn 缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/GraphiteDawnCache/* \"Helium Dawn cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/GraphiteDawnCache/* \"Helium Dawn 缓存\""
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/ShaderCache/* \"Helium shader cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/ShaderCache/* \"Helium 着色器缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/ShaderCache/* \"Helium shader cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/ShaderCache/* \"Helium 着色器缓存\""
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/component_crx_cache/* \"Helium component cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/component_crx_cache/* \"Helium 组件缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/component_crx_cache/* \"Helium component cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/component_crx_cache/* \"Helium 组件缓存\""
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/extensions_crx_cache/* \"Helium extensions cache\"",
-      "after": "        safe_clean ~/Library/Application\\ Support/net.imput.helium/extensions_crx_cache/* \"Helium 扩展缓存\""
+      "before": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/extensions_crx_cache/* \"Helium extensions cache\"",
+      "after": "            safe_clean ~/Library/Application\\ Support/net.imput.helium/extensions_crx_cache/* \"Helium 扩展缓存\""
     },
     {
       "file": "lib/clean/user.sh",
@@ -7558,8 +7543,8 @@
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "        safe_clean ~/Library/Caches/net.imput.helium/* \"Helium cache\"",
-      "after": "        safe_clean ~/Library/Caches/net.imput.helium/* \"Helium 缓存\""
+      "before": "                    ~/Library/Caches/net.imput.helium/* \"Helium cache\" || true",
+      "after": "                    ~/Library/Caches/net.imput.helium/* \"Helium 缓存\" || true"
     },
     {
       "file": "lib/clean/user.sh",
@@ -8118,16 +8103,6 @@
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "    safe_clean ~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/* \"Media analysis cache\"",
-      "after": "    safe_clean ~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/* \"媒体分析缓存\""
-    },
-    {
-      "file": "lib/clean/user.sh",
-      "before": "    safe_clean ~/Library/Containers/com.apple.mediaanalysisd/Data/tmp/* \"Media analysis temp files\"",
-      "after": "    safe_clean ~/Library/Containers/com.apple.mediaanalysisd/Data/tmp/* \"媒体分析临时文件\""
-    },
-    {
-      "file": "lib/clean/user.sh",
       "before": "    safe_clean ~/Library/Containers/com.apple.stocks/Data/Library/Caches/* \"Stocks cache\"",
       "after": "    safe_clean ~/Library/Containers/com.apple.stocks/Data/Library/Caches/* \"股票缓存\""
     },
@@ -8208,11 +8183,6 @@
     },
     {
       "file": "lib/clean/user.sh",
-      "before": "    safe_clean ~/Library/Suggestions/* \"Siri suggestions cache\" || true",
-      "after": "    safe_clean ~/Library/Suggestions/* \"Siri 建议缓存\" || true"
-    },
-    {
-      "file": "lib/clean/user.sh",
       "before": "    safe_clean ~/VirtualBox\\ VMs/.cache \"VirtualBox cache\"",
       "after": "    safe_clean ~/VirtualBox\\ VMs/.cache \"VirtualBox 缓存\""
     },
@@ -8255,6 +8225,21 @@
       "file": "lib/clean/user.sh",
       "before": "    start_section_spinner \"Scanning sandboxed apps...\"",
       "after": "    start_section_spinner \"正在扫描沙盒应用…\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "                _user_safe_clean_process_guarded is_helium_browser_running \"Helium\" \"Helium cache\" \\",
+      "after": "                _user_safe_clean_process_guarded is_helium_browser_running \"Helium\" \"Helium 缓存\" \\"
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "                mole_report_guard_stop \"Helium cache\" mole_defer_cleanup_family \"Helium\"",
+      "after": "                mole_report_guard_stop \"Helium 缓存\" mole_defer_cleanup_family \"Helium\""
+    },
+    {
+      "file": "lib/clean/user.sh",
+      "before": "            mole_report_guard_stop \"Helium profile caches\" debug_log \"Helium is running, skipping Helium profile caches\"",
+      "after": "            mole_report_guard_stop \"Helium 配置缓存\" debug_log \"Helium is running, skipping Helium profile caches\""
     },
     {
       "file": "lib/core/base.sh",
@@ -8833,11 +8818,6 @@
     },
     {
       "file": "lib/core/help.sh",
-      "before": "    echo \"Optionally specify one or more app names to uninstall directly.\"",
-      "after": "    echo \"也可指定一个或多个应用名称直接卸载。\""
-    },
-    {
-      "file": "lib/core/help.sh",
       "before": "    echo \"Options:\"",
       "after": "    echo \"选项：\""
     },
@@ -8865,11 +8845,6 @@
       "file": "lib/core/help.sh",
       "before": "    echo \"Usage: mo touchid [COMMAND]\"",
       "after": "    echo \"用法：mo touchid [命令]\""
-    },
-    {
-      "file": "lib/core/help.sh",
-      "before": "    echo \"Usage: mo uninstall [OPTIONS] [APP_NAME ...]\"",
-      "after": "    echo \"用法：mo uninstall [选项] [应用名称 ...]\""
     },
     {
       "file": "lib/core/help.sh",
