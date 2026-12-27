@@ -4393,11 +4393,6 @@
     },
     {
       "file": "lib/clean/caches.sh",
-      "before": "                _project_cache_queue_row \"Flutter build cache\" \"${cache_dir%/*}\" \"$cache_dir\"",
-      "after": "                _project_cache_queue_row \"Flutter 构建缓存\" \"${cache_dir%/*}\" \"$cache_dir\""
-    },
-    {
-      "file": "lib/clean/caches.sh",
       "before": "                    _project_cache_queue_row \"Next.js build cache\" \"${cache_dir%/*}\" \"${next_children[@]}\"",
       "after": "                    _project_cache_queue_row \"Next.js 构建缓存\" \"${cache_dir%/*}\" \"${next_children[@]}\""
     },
@@ -4470,11 +4465,6 @@
       "file": "lib/clean/caches.sh",
       "before": "        start_inline_spinner \"Searching project caches...\"",
       "after": "        start_inline_spinner \"正在搜索项目缓存...\""
-    },
-    {
-      "file": "lib/clean/caches.sh",
-      "before": "                        _project_cache_queue_row \"Flutter build cache\" \"${cache_dir%/*}\" \"$build_dir\"",
-      "after": "                        _project_cache_queue_row \"Flutter 构建缓存\" \"${cache_dir%/*}\" \"$build_dir\""
     },
     {
       "file": "lib/clean/dev.sh",
@@ -8235,11 +8225,6 @@
       "file": "lib/clean/user.sh",
       "before": "                mole_report_guard_stop \"Helium cache\" mole_defer_cleanup_family \"Helium\"",
       "after": "                mole_report_guard_stop \"Helium 缓存\" mole_defer_cleanup_family \"Helium\""
-    },
-    {
-      "file": "lib/clean/user.sh",
-      "before": "            mole_report_guard_stop \"Helium profile caches\" debug_log \"Helium is running, skipping Helium profile caches\"",
-      "after": "            mole_report_guard_stop \"Helium 配置缓存\" debug_log \"Helium is running, skipping Helium profile caches\""
     },
     {
       "file": "lib/core/base.sh",
